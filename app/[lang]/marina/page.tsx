@@ -13,6 +13,8 @@ import { PAGE_NODE_IDS } from "@/lib/banners";
 import { getDictionary } from "@/lib/dictionaries";
 import { isLocale } from "@/lib/i18n";
 
+import DrupalSection from "@/components/DrupalSection";
+
 type Props = { params: LangParams };
 
 // Needs the language from the URL before rendering (see app/[lang]/page.tsx).
@@ -32,6 +34,7 @@ export default async function MarinaPage({ params }: Props) {
 
   return (
     <main className="flex-1">
+
       <DrupalHero
         nodeId={PAGE_NODE_IDS.marina}
         lang={lang}
@@ -50,14 +53,18 @@ export default async function MarinaPage({ params }: Props) {
           />
         }
       />
-      <MarinaCards dict={dict} contactHref={`#${CONTACT_ID}`} />
-      <PortStrip dict={dict} />
+
+      <DrupalSection nodeId={111} lang={lang} fallback={<MarinaCards dict={dict} contactHref={`#${CONTACT_ID}`} />} />  
+
+      <DrupalSection nodeId={112} lang={lang} fallback={<PortStrip dict={dict} />} />  
+
       <DrupalFAQ
         termId={FAQ_TERM_IDS.marina}
         lang={lang}
         title={t.faq.title}
         fallback={<Faq title={t.faq.title} items={t.faq.items} group="marina-faq" />}
       />
+
       <ContactPanel
         id={CONTACT_ID}
         title={t.contact.title}

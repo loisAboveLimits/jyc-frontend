@@ -36,17 +36,23 @@ export default function ActionTicker({
   photos,
   rows,
   labels,
+  unoptimized = false,
+  className,
 }: {
   title: string;
   photos: LightboxPhoto[];
   rows: number[][];
   labels: LightboxLabels & { open: string };
+  /** The photos come from another server (Drupal): load them as they are. */
+  unoptimized?: boolean;
+  /** Extra classes for the section (e.g. "drp-view" when the photos come from Drupal). */
+  className?: string;
 }) {
   const [open, setOpen] = useState<number | null>(null);
   const lastTrigger = useRef<HTMLButtonElement | null>(null);
 
   return (
-    <section className="py-16 lg:py-24">
+    <section className={`py-16 lg:py-24 ${className ?? ""}`}>
       <style href="academy-ticker" precedence="default">
         {keyframes}
       </style>
@@ -101,6 +107,7 @@ export default function ActionTicker({
                           alt=""
                           fill
                           sizes="(min-width: 1024px) 288px, (min-width: 640px) 240px, 176px"
+                          unoptimized={unoptimized}
                           className="object-cover transition-transform duration-500 group-hover/photo:scale-110 motion-reduce:transition-none"
                         />
                         <span className="absolute inset-0 bg-navy/0 transition-colors duration-300 group-hover/photo:bg-navy/20" />

@@ -13,7 +13,7 @@ import { NextResponse, type NextRequest } from "next/server";
  * Set DRUPAL_REVALIDATE_SECRET (e.g. in .env.local / Vercel) and pass it as
  * ?secret=…; without that variable it only works in development (npm run dev).
  */
-const ALL_TAGS = ["drupal-menu", "drupal-banners", "drupal-page", "drupal-block", "drupal-section", "drupal-trips", "drupal-events", "drupal-blogs", "drupal-faq", "drupal-gallery"];
+const ALL_TAGS = ["drupal-menu", "drupal-banners", "drupal-page", "drupal-block", "drupal-section", "drupal-trips", "drupal-events", "drupal-blogs", "drupal-faq", "drupal-gallery", "drupal-testimonies", "drupal-courses", "search-index"];
 
 export async function GET(request: NextRequest) {
   const secret = process.env.DRUPAL_REVALIDATE_SECRET;

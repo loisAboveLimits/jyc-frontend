@@ -33,6 +33,8 @@ export type TripsProps = {
   text: string;
   trips: Trip[];
   labels: TripLabels;
+  /** Extra classes for the section (e.g. "drp-view" when the trips come from Drupal). */
+  className?: string;
 };
 
 /** One trip: photo, title, star rating, text and "Learn More". */
@@ -82,6 +84,7 @@ export function TripsFrame({
   title,
   text,
   labels,
+  className,
   onPrevious,
   onNext,
   children,
@@ -91,7 +94,7 @@ export function TripsFrame({
   children: ReactNode;
 }) {
   return (
-    <section className="bg-navy-soft py-10 lg:py-12">
+    <section className={`bg-navy-soft py-10 lg:py-12 ${className ?? ""}`}>
       <div className={`${container} grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] lg:gap-14`}>
         <div>
           <div className="flex gap-3">

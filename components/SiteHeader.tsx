@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import { ChatIcon, GlobeIcon, SearchIcon } from "@/components/icons";
+import { ChatIcon, GlobeIcon } from "@/components/icons";
 import MainNav from "@/components/MainNav";
 import OpeningHours from "@/components/OpeningHours";
+import SearchDialog from "@/components/SearchDialog";
 import type { Dictionary } from "@/lib/dictionaries";
 import { centerText } from "@/components/ui";
 import { localizedHref, type Locale } from "@/lib/i18n";
@@ -60,13 +61,10 @@ export default async function SiteHeader({ lang, dict }: Props) {
             openLabel={dict.header.openMenu}
             closeLabel={dict.header.closeMenu}
           >
-            <button
-              type="button"
-              aria-label={dict.header.search}
-              className="grid size-11 place-items-center rounded-full text-white hover:bg-white/10"
-            >
-              <SearchIcon />
-            </button>
+            <SearchDialog
+              lang={lang}
+              labels={{ ...dict.header.searchPanel, button: dict.header.search, close: dict.common.close }}
+            />
             <span aria-hidden="true" className="hidden h-6 w-px bg-white/60 sm:block" />
             <LanguageSwitcher
               lang={lang}

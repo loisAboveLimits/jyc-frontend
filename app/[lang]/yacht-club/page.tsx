@@ -13,6 +13,8 @@ import { PAGE_NODE_IDS } from "@/lib/banners";
 import { getDictionary } from "@/lib/dictionaries";
 import { isLocale } from "@/lib/i18n";
 
+import DrupalSection from "@/components/DrupalSection";
+
 type Props = { params: LangParams };
 
 // Needs the language from the URL before rendering (see app/[lang]/page.tsx).
@@ -55,9 +57,14 @@ export default async function YachtClubPage({ params }: Props) {
           />
         }
       />
-      <FeatureRows dict={dict} brochureHref={brochureHref} />
-      <Benefits title={benefits.title} items={benefits.items} imageAlt={benefits.imageAlt} />
-      <Testimonials dict={dict} />
+
+      <DrupalSection nodeId={109} lang={lang} fallback={<FeatureRows dict={dict} brochureHref={brochureHref} />} />  
+      
+      <DrupalSection nodeId={110} lang={lang} fallback={<Benefits title={benefits.title} items={benefits.items} imageAlt={benefits.imageAlt} />} /> 
+      
+      {/* Reviews from Drupal (Testimonies); the built-in ones if there are none */}
+      <Testimonials lang={lang} dict={dict} />
+
       <ContactPanel
         id="yacht-club-contact"
         title={t.contact.title}

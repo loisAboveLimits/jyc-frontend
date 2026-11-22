@@ -46,9 +46,11 @@ export default async function PostArticle({ post, lang, dict }: { post: BlogArti
         image={post.image}
         imageRemote={post.remote}
         compact
+        className={post.fromDrupal ? "drp-view" : undefined}
       />
 
-      <article className="pb-16 pt-4 lg:pb-24">
+      {/* drp-view marks the post's text and gallery when they come from Drupal */}
+      <article className={`pb-16 pt-4 lg:pb-24 ${post.fromDrupal ? "drp-view" : ""}`}>
         <div className={container}>
           <div className={prose}>
             <DrupalHtml html={post.body} />
@@ -80,7 +82,10 @@ export default async function PostArticle({ post, lang, dict }: { post: BlogArti
       </article>
 
       {related.length > 0 && (
-        <section aria-labelledby="related-posts" className="border-t border-white/10 py-16 lg:py-24">
+        <section
+          aria-labelledby="related-posts"
+          className={`border-t border-white/10 py-16 lg:py-24 ${related.some((item) => item.fromDrupal) ? "drp-view" : ""}`}
+        >
           <div className={container}>
             <h2 id="related-posts" className="text-3xl font-bold text-gold sm:text-[40px]">
               {t.related}

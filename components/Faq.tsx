@@ -10,6 +10,8 @@ type Props = {
   items: { question: string; answer: string; answerHtml?: string }[];
   /** Kept for compatibility; only one answer is open at a time anyway. */
   group?: string;
+  /** Extra classes for the section (e.g. "drp-view" when the FAQs come from Drupal). */
+  className?: string;
 };
 
 /**
@@ -18,12 +20,12 @@ type Props = {
  * aria-expanded, so it works with the keyboard and screen readers.
  * The answers are always in the page's HTML (good for search engines).
  */
-export default function Faq({ title, items }: Props) {
+export default function Faq({ title, items, className }: Props) {
   const [open, setOpen] = useState<number | null>(null);
   const baseId = useId();
 
   return (
-    <section className="py-20 lg:py-24">
+    <section className={`py-20 lg:py-24 ${className ?? ""}`}>
       <div className={container}>
         <h2 className="text-3xl font-bold text-gold sm:text-[34px]">{title}</h2>
 

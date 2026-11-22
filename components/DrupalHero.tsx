@@ -60,7 +60,7 @@ export default async function DrupalHero({
   const content = page?.content ? <DrupalHtml html={page.content} /> : null;
 
   return (
-    <section className="relative isolate overflow-hidden bg-navy">
+    <section className="relative isolate overflow-hidden bg-navy drp-view">
       {/* Fades into the section below, so there is no visible line between them */}
       {blendInto === "navy-deep" && (
         <div

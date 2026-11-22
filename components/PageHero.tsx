@@ -29,6 +29,8 @@ export type PageHeroProps = {
   imageRemote?: boolean;
   /** Frosted card at the bottom with a short intro and (optionally) a link. */
   intro?: { text: string; link?: string; href?: string };
+  /** Extra classes for the section (e.g. "drp-view" when its content comes from Drupal). */
+  className?: string;
 };
 
 /**
@@ -48,10 +50,11 @@ export default function PageHero({
   imageRemote = false,
   intro,
   compact = false,
+  className,
 }: PageHeroProps) {
 
   return (
-    <section className={`relative isolate overflow-hidden ${compact ? "bg-navy-deep" : "bg-navy"}`}>
+    <section className={`relative isolate overflow-hidden ${compact ? "bg-navy-deep" : "bg-navy"} ${className ?? ""}`}>
       <div className={`absolute inset-x-0 top-0 -z-10 ${compact ? "bottom-0" : "h-[620px] sm:h-[720px] lg:h-[860px]"}`}>
         <Image
           src={image}

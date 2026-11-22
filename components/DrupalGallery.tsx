@@ -108,7 +108,8 @@ export default async function DrupalGallery({
   const heading = title ?? gallery.title;
 
   return (
-    <section className="py-20 lg:py-28">
+    // drp-view marks the section: its title and photos come from Drupal.
+    <section className="py-20 lg:py-28 drp-view">
       <div className={container}>
         {heading && <h2 className="text-3xl font-bold text-gold sm:text-[40px]">{heading}</h2>}
 

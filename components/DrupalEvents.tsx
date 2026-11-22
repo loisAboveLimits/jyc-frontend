@@ -36,7 +36,8 @@ export default async function DrupalEvents({
     mapHref: link(lang, event.mapLink),
   }));
 
-  return <Events dict={dict} items={items} />;
+  // drp-view marks the section when its events come from Drupal.
+  return <Events dict={dict} items={items} className="drp-view" />;
 }
 
 /**

@@ -34,6 +34,8 @@ export default async function DrupalFAQ({
   return (
     <Faq
       title={title}
+      // drp-view marks the section: its questions and answers come from Drupal.
+      className="drp-view"
       items={items.map((item) => ({ question: item.question, answer: "", answerHtml: item.answer }))}
     />
   );

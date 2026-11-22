@@ -33,5 +33,6 @@ type Props = {
 export default async function DrupalBlock({ id, lang, fallback = null, mailto, webform }: Props) {
   const block = id === null ? null : await getBlock(id, lang);
   if (!block?.body) return <>{fallback}</>;
-  return <DrupalHtml html={block.body} mailto={mailto} webform={webform} />;
+  // drp-view marks content that comes from Drupal (kept if the HTML already has it).
+  return <DrupalHtml html={block.body} mailto={mailto} webform={webform} rootClassName="drp-view" />;
 }

@@ -20,6 +20,8 @@ export type BlogCard = {
   imageAlt: string;
   /** The photo comes from Drupal: load it as it is (not through the image optimizer). */
   remote: boolean;
+  /** The post comes from Drupal (false for the built-in posts). */
+  fromDrupal: boolean;
 };
 
 export type BlogImage = { src: string; alt: string; width: number; height: number; remote: boolean };
@@ -102,6 +104,7 @@ const drupalCard = (post: DrupalBlogSummary): BlogCard => ({
   image: post.image?.url ?? NO_IMAGE,
   imageAlt: post.image?.alt ?? "",
   remote: Boolean(post.image),
+  fromDrupal: true,
 });
 
 /* ------------------------------------------------------------- public API */
@@ -188,6 +191,7 @@ const builtinCard = (post: BuiltinPost, lang: Locale): BlogCard => ({
   image: post.image,
   imageAlt: "",
   remote: false,
+  fromDrupal: false,
 });
 
 const builtinArticle = (post: BuiltinPost, lang: Locale): BlogArticle => ({

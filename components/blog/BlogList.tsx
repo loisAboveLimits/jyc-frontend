@@ -36,7 +36,8 @@ export default async function BlogList({ lang, dict, page }: { lang: Locale; dic
         }
       />
 
-      <section className="pb-20 lg:pb-28">
+      {/* drp-view marks the list when its posts come from Drupal */}
+      <section className={`pb-20 lg:pb-28 ${posts.some((post) => post.fromDrupal) ? "drp-view" : ""}`}>
         <div className={container}>
           <h2 className="sr-only">{t.listTitle}</h2>
           <ul className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-[clamp(2.5rem,6vw,6rem)] lg:gap-y-24 xl:px-8">

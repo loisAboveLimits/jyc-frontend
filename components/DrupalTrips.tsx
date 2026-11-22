@@ -36,7 +36,8 @@ export default async function DrupalTrips({
       }))
     : fallback.trips;
 
-  const props: TripsProps = { ...fallback, trips };
+  // drp-view marks the section when its trips come from Drupal.
+  const props: TripsProps = { ...fallback, trips, className: drupalTrips.length ? "drp-view" : fallback.className };
 
   // The Swiper slider can only run in the browser, so it must stay inside
   // this Suspense boundary or `next build` fails. The fallback is the same

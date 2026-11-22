@@ -17,12 +17,21 @@ export type EventItem = {
  * "Upcoming Events": intro text and a grid of event cards over a photo.
  * `items` replaces the built-in events (e.g. events from a CMS).
  */
-export default function Events({ dict, items }: { dict: Dictionary; items?: EventItem[] }) {
+export default function Events({
+  dict,
+  items,
+  className,
+}: {
+  dict: Dictionary;
+  items?: EventItem[];
+  /** Extra classes for the section (e.g. "drp-view" when the events come from Drupal). */
+  className?: string;
+}) {
   const t = dict.home.events;
   const events: EventItem[] = items ?? t.items;
 
   return (
-    <section className="relative isolate overflow-hidden">
+    <section className={`relative isolate overflow-hidden ${className ?? ""}`}>
       <Image
         src="/images/home/events-bg.jpg"
         alt=""

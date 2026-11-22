@@ -19,6 +19,15 @@
     "openingHours": "Opening Hours",
     "chat": "Chat With Us",
     "search": "Search",
+    "searchPanel": {
+      "title": "Search the site",
+      "placeholder": "Search for a word or phrase",
+      "hint": "Type at least 2 letters to search all pages.",
+      "searching": "Searching…",
+      "results": "Found on {n} page(s)",
+      "noResults": "No results for “{q}”. Try other words.",
+      "error": "Search isn't available right now. Please try again."
+    },
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "logoAlt": "Jeddah Yacht Club & Marina",

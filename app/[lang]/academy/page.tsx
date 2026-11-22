@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ActionTicker from "@/components/academy/ActionTicker";
+import DrupalActionTicker from "@/components/academy/DrupalActionTicker";
 import Beacon from "@/components/academy/Beacon";
 import Courses from "@/components/academy/Courses";
 import { ACADEMY_EMAIL, ACADEMY_PHONE } from "@/components/academy/links";
@@ -12,6 +13,8 @@ import PageHero from "@/components/PageHero";
 import { PAGE_NODE_IDS } from "@/lib/banners";
 import { getDictionary } from "@/lib/dictionaries";
 import { isLocale } from "@/lib/i18n";
+
+import DrupalSection from "@/components/DrupalSection";
 
 type Props = { params: LangParams };
 
@@ -52,6 +55,7 @@ export default async function AcademyPage({ params }: Props) {
 
   return (
     <main className="flex-1">
+
       <DrupalHero
         nodeId={PAGE_NODE_IDS.academy}
         lang={lang}
@@ -70,21 +74,37 @@ export default async function AcademyPage({ params }: Props) {
           />
         }
       />
-      <Beacon dict={dict} />
-      <Courses dict={dict} />
-      <Sanctuary dict={dict} />
-      <ActionTicker
+
+      <DrupalSection nodeId={121} lang={lang} fallback={<Beacon dict={dict} />} /> 
+      
+      {/* Courses from Drupal (content type "Courses"); the built-in ones if there are none */}
+      <Courses lang={lang} dict={dict} />
+
+      <DrupalSection nodeId={120} lang={lang} fallback={<Sanctuary dict={dict} />} /> 
+
+      {/* "See The Academy In Action": photos of the Drupal gallery (Galleries node 113);
+          the built-in photos if it's missing */}
+      <DrupalActionTicker
+        nodeId={113}
+        lang={lang}
+        dict={dict}
         title={t.gallery.title}
-        photos={galleryPhotos.map((photo, index) => ({ ...photo, alt: t.gallery.imageAlts[index] }))}
-        rows={galleryRows}
-        labels={{
-          open: dict.common.openImage,
-          close: dict.common.close,
-          previous: dict.common.previous,
-          next: dict.common.next,
-          counter: dict.common.imageCounter,
-        }}
+        fallback={
+          <ActionTicker
+            title={t.gallery.title}
+            photos={galleryPhotos.map((photo, index) => ({ ...photo, alt: t.gallery.imageAlts[index] }))}
+            rows={galleryRows}
+            labels={{
+              open: dict.common.openImage,
+              close: dict.common.close,
+              previous: dict.common.previous,
+              next: dict.common.next,
+              counter: dict.common.imageCounter,
+            }}
+          />
+        }
       />
+
       <ContactPanel
         id="academy-contact"
         title={t.contact.title}
@@ -96,6 +116,7 @@ export default async function AcademyPage({ params }: Props) {
         phone={ACADEMY_PHONE}
         webform={{ id: "contact_academy", lang, messages: dict.common.formStatus, messageRequired: false }}
       />
+
     </main>
   );
 }

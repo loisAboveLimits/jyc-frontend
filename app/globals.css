@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* `short:` = screens with little height (phones held sideways). */
+@custom-variant short (@media (max-height: 31rem));
+
 /* JYC design tokens (from the design). Use as bg-navy, text-teal, bg-gold… */
 @theme inline {
   --color-navy: #112d45;
@@ -24,6 +27,24 @@ body {
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/*
+ * Yacht Club "Benefits" animations (same as in components/yacht-club/Benefits.tsx).
+ * Kept here too so the section still animates when its markup comes from
+ * Drupal (DrupalSection / DrupalBlock), where the component's own <style> is absent.
+ */
+@keyframes yc-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(0.6deg); }
+}
+@keyframes yc-ripple {
+  from { transform: translate(-50%, -50%) scale(0.3); opacity: 0.7; }
+  to { transform: translate(-50%, -50%) scale(2.6); opacity: 0; }
+}
+@keyframes yc-shine {
+  from { transform: translateX(-120%) skewX(-20deg); }
+  to { transform: translateX(320%) skewX(-20deg); }
 }
 
 /* Lightbox photo fade-in when it opens or changes (LightboxGallery.tsx). */
@@ -91,5 +112,39 @@ html[data-page-ready] .hero-in {
 @media (prefers-reduced-motion: reduce) {
   .hero-in {
     animation: none;
+  }
+}
+
+/*
+ * Slim scrollbar in the site's colours, for scrolling panels inside popups
+ * (e.g. the search results). Gold thumb on a faint track.
+ */
+.jyc-scroll {
+  --scrollbar-thumb: rgb(168 147 94 / 0.85); /* gold */
+  --scrollbar-track: rgb(255 255 255 / 0.06);
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+@media (prefers-contrast: more) {
+  .jyc-scroll {
+    --scrollbar-thumb: #fff;
+    --scrollbar-track: var(--color-navy-deep);
+  }
+}
+/* Browsers without scrollbar-color (older Safari). */
+@supports not (scrollbar-color: auto) {
+  .jyc-scroll {
+    scrollbar-width: auto;
+  }
+  .jyc-scroll::-webkit-scrollbar {
+    width: 8px;
+  }
+  .jyc-scroll::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+    border-radius: 999px;
+  }
+  .jyc-scroll::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
   }
 }

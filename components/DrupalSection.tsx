@@ -31,5 +31,6 @@ type Props = {
 export default async function DrupalSection({ nodeId, lang, fallback = null, mailto }: Props) {
   const section = nodeId === null ? null : await getSection(nodeId, lang);
   if (!section?.content) return <>{fallback}</>;
-  return <DrupalHtml html={section.content} mailto={mailto} />;
+  // drp-view marks content that comes from Drupal (kept if the HTML already has it).
+  return <DrupalHtml html={section.content} mailto={mailto} rootClassName="drp-view" />;
 }
