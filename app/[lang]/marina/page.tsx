@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ContactPanel from "@/components/ContactPanel";
+import DrupalFAQ from "@/components/DrupalFAQ";
 import Faq from "@/components/Faq";
+import { FAQ_TERM_IDS } from "@/lib/faq";
 import { mainPageMetadata, type LangParams } from "@/components/MainPage";
 import MarinaCards from "@/components/marina/MarinaCards";
 import PortStrip from "@/components/marina/PortStrip";
@@ -50,7 +52,12 @@ export default async function MarinaPage({ params }: Props) {
       />
       <MarinaCards dict={dict} contactHref={`#${CONTACT_ID}`} />
       <PortStrip dict={dict} />
-      <Faq title={t.faq.title} items={t.faq.items} group="marina-faq" />
+      <DrupalFAQ
+        termId={FAQ_TERM_IDS.marina}
+        lang={lang}
+        title={t.faq.title}
+        fallback={<Faq title={t.faq.title} items={t.faq.items} group="marina-faq" />}
+      />
       <ContactPanel
         id={CONTACT_ID}
         title={t.contact.title}

@@ -10,20 +10,26 @@ type Props = { params: Promise<{ lang: string; slug: string }> };
 // Needs the language from the URL before rendering (see app/[lang]/page.tsx).
 export const instant = false;
 
-/** Every post, in both languages, is built ahead of time. */
-export function generateStaticParams() {
-  return locales.flatMap((lang) => getPosts().map((post) => ({ lang, slug: post.slug })));
+/**
+ * Posts that exist at build time are built ahead of time, in both languages;
+ * posts added in Drupal later are rendered when first visited.
+ */
+export async function generateStaticParams() {
+  const params = await Promise.all(
+    locales.map(async (lang) => (await getPosts(lang)).map((post) => ({ lang, slug: post.slug }))),
+  );
+  return params.flat();
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, slug } = await params;
-  const post = getPost(slug);
-  if (!isLocale(lang) || !post) return {};
-  const text = post[lang];
+  if (!isLocale(lang)) return {};
+  const post = await getPost(slug, lang);
+  if (!post) return {};
   const path = blogPostPath(slug);
   return {
-    title: text.title,
-    description: text.excerpt,
+    title: post.title,
+    description: post.excerpt,
     openGraph: { type: "article", publishedTime: post.date, images: [post.image] },
     alternates: {
       canonical: localizedHref(lang, path),
@@ -34,7 +40,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { lang, slug } = await params;
-  const post = getPost(slug);
-  if (!isLocale(lang) || !post) notFound();
+  if (!isLocale(lang)) notFound();
+  const post = await getPost(slug, lang);
+  if (!post) notFound();
   return <PostArticle post={post} lang={lang} dict={await getDictionary(lang)} />;
 }

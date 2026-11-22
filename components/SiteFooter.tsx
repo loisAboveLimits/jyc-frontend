@@ -181,7 +181,18 @@ export default function SiteFooter({ lang, dict }: Props) {
           />
         </div>
 
-        <p className="mt-9 text-center text-sm text-white/90">{t.copyright}</p>
+          {/* Copyright */}
+          <DrupalBlock
+            id={FOOTER_BLOCK_IDS.copyright}
+            lang={lang}
+            fallback={
+              <div>
+               <p className="mt-9 text-center text-sm text-white/90">{t.copyright}</p>
+              </div>
+            }
+          />        
+
+        
       </div>
     </footer>
   );

@@ -8,10 +8,13 @@ import { getPageCount, getPostsPage } from "@/lib/blog";
 import type { Dictionary } from "@/lib/dictionaries";
 import type { Locale } from "@/lib/i18n";
 
-/** One page of the blog list: banner, a grid of up to 9 posts, and the page numbers. */
-export default function BlogList({ lang, dict, page }: { lang: Locale; dict: Dictionary; page: number }) {
+/**
+ * One page of the blog list: banner, a grid of up to 9 posts (from Drupal,
+ * newest first), and the page numbers.
+ */
+export default async function BlogList({ lang, dict, page }: { lang: Locale; dict: Dictionary; page: number }) {
   const t = dict.blogs;
-  const posts = getPostsPage(page);
+  const [posts, pageCount] = await Promise.all([getPostsPage(page, lang), getPageCount(lang)]);
 
   return (
     <main className="flex-1">
@@ -44,7 +47,7 @@ export default function BlogList({ lang, dict, page }: { lang: Locale; dict: Dic
             ))}
           </ul>
 
-          <Pagination lang={lang} current={page} total={getPageCount()} labels={t.pagination} />
+          <Pagination lang={lang} current={page} total={pageCount} labels={t.pagination} />
         </div>
       </section>
     </main>

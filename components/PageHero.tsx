@@ -23,8 +23,10 @@ export type PageHeroProps = {
    * into the page at its bottom edge, instead of running on behind the content.
    */
   compact?: boolean;
-  /** Background photo (in /public). */
+  /** Background photo (in /public, or a full URL with `imageRemote`). */
   image: string;
+  /** The photo comes from another server (Drupal): load it as it is. */
+  imageRemote?: boolean;
   /** Frosted card at the bottom with a short intro and (optionally) a link. */
   intro?: { text: string; link?: string; href?: string };
 };
@@ -43,6 +45,7 @@ export default function PageHero({
   text,
   wideText = false,
   image,
+  imageRemote = false,
   intro,
   compact = false,
 }: PageHeroProps) {
@@ -56,6 +59,7 @@ export default function PageHero({
           fill
           priority
           sizes="100vw"
+          unoptimized={imageRemote}
           className="object-cover object-[60%_center]"
         />
         {/* Darker under the menu and text, fully navy where the photo ends */}

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { BlogPost } from "@/lib/blog";
-import { blogPostPath } from "@/lib/blog";
+import { type BlogCard, blogPostPath } from "@/lib/blog";
 import { localizedHref, type Locale } from "@/lib/i18n";
 
 /**
@@ -15,13 +14,12 @@ export default function PostCard({
   headingLevel = "h2",
   priority = false,
 }: {
-  post: BlogPost;
+  post: BlogCard;
   lang: Locale;
   readMore: string;
   headingLevel?: "h2" | "h3";
   priority?: boolean;
 }) {
-  const text = post[lang];
   const Heading = headingLevel;
 
   return (
@@ -33,6 +31,7 @@ export default function PostCard({
           fill
           priority={priority}
           sizes="(min-width: 1024px) 345px, (min-width: 640px) 45vw, 100vw"
+          unoptimized={post.remote}
           className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
         />
       </div>
@@ -45,10 +44,10 @@ export default function PostCard({
             href={localizedHref(lang, blogPostPath(post.slug))}
             className="after:absolute after:inset-0 after:rounded-[20px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-gold"
           >
-            {text.title}
+            {post.title}
           </Link>
         </Heading>
-        <p className="mt-2 line-clamp-4 text-sm leading-relaxed text-white/90">{text.excerpt}</p>
+        <p className="mt-2 line-clamp-4 text-sm leading-relaxed text-white/90">{post.excerpt}</p>
         <span aria-hidden="true" className="mt-4 text-sm font-semibold text-teal transition-colors group-hover:text-gold">
           {readMore}
         </span>

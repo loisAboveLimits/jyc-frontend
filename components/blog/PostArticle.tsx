@@ -1,20 +1,38 @@
 import Link from "next/link";
+import LightboxGallery from "@/components/about/LightboxGallery";
 import PostCard from "@/components/blog/PostCard";
+import DrupalHtml from "@/components/DrupalHtml";
 import PageHero from "@/components/PageHero";
 import { container } from "@/components/ui";
 import { ChevronLeftIcon } from "@/components/icons";
-import { type BlogPost, blogPagePath, formatPostDate, getRelatedPosts } from "@/lib/blog";
+import { type BlogArticle, blogPagePath, formatPostDate, getRelatedPosts } from "@/lib/blog";
 import type { Dictionary } from "@/lib/dictionaries";
 import { localizedHref, type Locale } from "@/lib/i18n";
 
 /**
- * A single blog post: banner (the post photo) with breadcrumb, title and
- * date, then the text, then four related posts.
+ * Styles for the post's HTML (written in Drupal): paragraphs, headings,
+ * lists, links and quotes. The HTML's top-level elements are direct children
+ * of this box (DrupalHtml adds no wrapper), so space-y spaces them.
  */
-export default function PostArticle({ post, lang, dict }: { post: BlogPost; lang: Locale; dict: Dictionary }) {
+const prose = [
+  "max-w-4xl space-y-6 text-lg leading-relaxed text-white/90 sm:text-xl sm:leading-[1.8]",
+  "[&_h2]:pt-4 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:leading-snug [&_h2]:text-gold sm:[&_h2]:text-3xl",
+  "[&_h3]:pt-2 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-white sm:[&_h3]:text-2xl",
+  "[&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:ps-6 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:ps-6 [&_li]:marker:text-teal",
+  "[&_strong]:font-semibold [&_strong]:text-white",
+  "[&_a]:text-teal [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-gold",
+  "[&_blockquote]:border-s-4 [&_blockquote]:border-gold [&_blockquote]:ps-5 [&_blockquote]:italic",
+  "[&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-2xl",
+].join(" ");
+
+/**
+ * A single blog post: banner (the post photo) with breadcrumb, title and
+ * date, then the text, the photo gallery (opens full-screen), then four
+ * related posts.
+ */
+export default async function PostArticle({ post, lang, dict }: { post: BlogArticle; lang: Locale; dict: Dictionary }) {
   const t = dict.blogs;
-  const text = post[lang];
-  const related = getRelatedPosts(post.slug);
+  const related = await getRelatedPosts(post.slug, lang);
   const blogsHref = localizedHref(lang, blogPagePath(1));
 
   return (
@@ -23,19 +41,33 @@ export default function PostArticle({ post, lang, dict }: { post: BlogPost; lang
         lang={lang}
         breadcrumb={{ home: dict.common.breadcrumbHome, label: dict.common.breadcrumbLabel }}
         parents={[{ label: dict.nav.blogs, href: blogsHref }]}
-        title={text.title}
+        title={post.title}
         date={{ dateTime: post.date, label: formatPostDate(post.date, lang), prefix: t.publishedOn }}
         image={post.image}
+        imageRemote={post.remote}
         compact
       />
 
       <article className="pb-16 pt-4 lg:pb-24">
         <div className={container}>
-          <div className="max-w-4xl space-y-6 text-lg leading-relaxed text-white/90 sm:text-xl sm:leading-[1.8]">
-            {text.body.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
+          <div className={prose}>
+            <DrupalHtml html={post.body} />
           </div>
+
+          {post.gallery.length > 0 && (
+            <LightboxGallery
+              tiles={post.gallery.map((image) => ({ ...image, className: "aspect-[4/3] rounded-2xl" }))}
+              unoptimized={post.gallery.some((image) => image.remote)}
+              gridClassName="mt-12 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3"
+              labels={{
+                open: dict.common.openImage,
+                close: dict.common.close,
+                previous: dict.common.previous,
+                next: dict.common.next,
+                counter: dict.common.imageCounter,
+              }}
+            />
+          )}
 
           <Link
             href={blogsHref}

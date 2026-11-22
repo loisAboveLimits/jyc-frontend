@@ -1,11 +1,13 @@
 "use client";
 
 import { useId, useState } from "react";
+import DrupalHtml from "@/components/DrupalHtml";
 import { container } from "@/components/ui";
 
 type Props = {
   title: string;
-  items: { question: string; answer: string }[];
+  /** `answerHtml` (e.g. from Drupal) is shown instead of the plain `answer` when given. */
+  items: { question: string; answer: string; answerHtml?: string }[];
   /** Kept for compatibility; only one answer is open at a time anyway. */
   group?: string;
 };
@@ -74,9 +76,15 @@ export default function Faq({ title, items }: Props) {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="max-w-4xl px-6 pb-2 pt-4 text-base leading-relaxed text-white/85 sm:px-7 sm:text-lg">
-                      {item.answer}
-                    </p>
+                    {item.answerHtml ? (
+                      <div className="max-w-4xl space-y-3 px-6 pb-2 pt-4 text-base leading-relaxed text-white/85 sm:px-7 sm:text-lg [&_a]:text-teal [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-gold [&_ol]:list-decimal [&_ol]:ps-6 [&_strong]:text-white [&_ul]:list-disc [&_ul]:ps-6">
+                        <DrupalHtml html={item.answerHtml} />
+                      </div>
+                    ) : (
+                      <p className="max-w-4xl px-6 pb-2 pt-4 text-base leading-relaxed text-white/85 sm:px-7 sm:text-lg">
+                        {item.answer}
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>

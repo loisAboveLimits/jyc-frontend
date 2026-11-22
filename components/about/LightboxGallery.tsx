@@ -17,10 +17,13 @@ export default function LightboxGallery({
   tiles,
   labels,
   gridClassName,
+  unoptimized = false,
 }: {
   tiles: GalleryTile[];
   labels: LightboxLabels & { open: string };
   gridClassName: string;
+  /** The photos come from another server (Drupal): load them as they are. */
+  unoptimized?: boolean;
 }) {
   const [index, setIndex] = useState<number | null>(null);
   const triggers = useRef<(HTMLButtonElement | null)[]>([]);
@@ -48,6 +51,7 @@ export default function LightboxGallery({
               alt=""
               fill
               sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
+              unoptimized={unoptimized}
               className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
             />
           </button>

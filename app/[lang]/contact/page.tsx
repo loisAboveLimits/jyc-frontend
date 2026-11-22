@@ -5,7 +5,9 @@ import { notFound } from "next/navigation";
 import ContactForm from "@/components/contact/ContactForm";
 import ContactInfo from "@/components/contact/ContactInfo";
 import Newsletter from "@/components/contact/Newsletter";
+import DrupalFAQ from "@/components/DrupalFAQ";
 import Faq from "@/components/Faq";
+import { FAQ_TERM_IDS } from "@/lib/faq";
 import { mainPageMetadata, type LangParams } from "@/components/MainPage";
 import DrupalHero from "@/components/DrupalHero";
 import PageHero from "@/components/PageHero";
@@ -59,7 +61,12 @@ export default async function ContactPage({ params }: Props) {
       <ContactInfo dict={dict} />
       <ContactForm lang={lang} dict={dict} />
       <Newsletter dict={dict} newsHref={latestNewsHref} />
-      <Faq title={t.faq.title} items={t.faq.items} group="contact-faq" />
+      <DrupalFAQ
+        termId={FAQ_TERM_IDS.contact}
+        lang={lang}
+        title={t.faq.title}
+        fallback={<Faq title={t.faq.title} items={t.faq.items} group="contact-faq" />}
+      />
     </main>
   );
 }

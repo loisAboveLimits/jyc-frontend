@@ -11,6 +11,7 @@ export const FOOTER_BLOCK_IDS = {
   quickLinks: 2, // Footer Col2: Quick Links
   contact: 3, // Footer Col3: Contact Us
   newsletter: 4, // Footer Col4: Newsletter
+  copyright: 5, // Footer Bottom: Copyright
 } satisfies Record<string, number | string | null>;
 
 /** A content block from Drupal: GET /api/block/{id}?lang=xx */

@@ -1,22 +1,34 @@
+import { cacheLife, cacheTag } from "next/cache";
+import { drupalFetch } from "./drupal";
 import type { Locale } from "./i18n";
 
 /**
- * Blog posts. This is the stand-in for the Drupal blog content: when the
- * backend is connected, replace `posts` with data from Drupal and keep the
- * same shape (slug, image, date, and the English/Arabic texts).
- *
- * `date` is the publish date (YYYY-MM-DD). The dates below are placeholders.
- * `body` is a list of paragraphs.
+ * Blog posts from Drupal (content type "Blogs", via /api/blogs), in the
+ * visitor's language. When Drupal has no posts or can't be reached, the
+ * built-in posts below are shown instead, so the blog never comes up empty.
  */
-export type BlogText = { title: string; excerpt: string; body: string[] };
 
-export type BlogPost = {
+/** A post in a list (cards, pagination, related posts). */
+export type BlogCard = {
   slug: string;
-  /** Photo in /public, used for the card and the post banner. */
-  image: string;
+  /** Publish date, YYYY-MM-DD. */
   date: string;
-  en: BlogText;
-  ar: BlogText;
+  title: string;
+  excerpt: string;
+  /** Photo for the card and the post banner. */
+  image: string;
+  imageAlt: string;
+  /** The photo comes from Drupal: load it as it is (not through the image optimizer). */
+  remote: boolean;
+};
+
+export type BlogImage = { src: string; alt: string; width: number; height: number; remote: boolean };
+
+/** A whole post. */
+export type BlogArticle = BlogCard & {
+  /** The text as HTML (from Drupal, or built from the paragraphs of a built-in post). */
+  body: string;
+  gallery: BlogImage[];
 };
 
 /** Posts shown on each page of the blog list. */
@@ -25,7 +37,167 @@ export const POSTS_PER_PAGE = 9;
 /** Related posts shown under a post. */
 export const RELATED_POSTS = 4;
 
-const posts: BlogPost[] = [
+/* ------------------------------------------------------------------ Drupal */
+
+type DrupalImage = { url: string; alt: string; width: number; height: number };
+
+type DrupalBlogSummary = {
+  nid: number;
+  slug: string;
+  langcode: string;
+  title: string;
+  summary: string;
+  date: string;
+  image: DrupalImage | null;
+};
+
+type DrupalBlogPost = DrupalBlogSummary & { body: string; gallery: DrupalImage[] };
+
+/** Fallback photo for a Drupal post without one. */
+const NO_IMAGE = "/images/blogs/banner.jpg";
+
+/**
+ * Every published post from Drupal (newest first), [] when there are none,
+ * or null when Drupal can't be reached. Never throws (so a missing Drupal
+ * can't fail the build); a failure is only cached for about a minute.
+ */
+async function drupalPosts(lang: Locale): Promise<DrupalBlogSummary[] | null> {
+  "use cache";
+  cacheTag("drupal-blogs");
+  try {
+    const posts = await drupalFetch<DrupalBlogSummary[]>(`/api/blogs?${new URLSearchParams({ lang })}`);
+    cacheLife("hours");
+    return Array.isArray(posts) ? posts : [];
+  } catch (error) {
+    console.warn(
+      `[blog] Drupal posts (${lang}) unavailable, using the built-in posts:`,
+      error instanceof Error ? (error.cause ?? error.message) : error,
+    );
+    cacheLife("minutes");
+    return null;
+  }
+}
+
+/** One post from Drupal, with its body and gallery; null if missing or Drupal can't be reached. */
+async function drupalPost(slug: string, lang: Locale): Promise<DrupalBlogPost | null> {
+  "use cache";
+  cacheTag("drupal-blogs");
+  try {
+    const post = await drupalFetch<DrupalBlogPost>(`/api/blogs/${encodeURIComponent(slug)}?${new URLSearchParams({ lang })}`);
+    cacheLife("hours");
+    return post;
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (message.includes(": 404 ")) cacheLife("hours");
+    else cacheLife("minutes");
+    return null;
+  }
+}
+
+const drupalCard = (post: DrupalBlogSummary): BlogCard => ({
+  slug: post.slug,
+  date: post.date,
+  title: post.title,
+  excerpt: post.summary,
+  image: post.image?.url ?? NO_IMAGE,
+  imageAlt: post.image?.alt ?? "",
+  remote: Boolean(post.image),
+});
+
+/* ------------------------------------------------------------- public API */
+
+/** All posts in this language, newest first. */
+export async function getPosts(lang: Locale): Promise<BlogCard[]> {
+  const fromDrupal = await drupalPosts(lang);
+  if (fromDrupal?.length) return fromDrupal.map(drupalCard);
+  return [...builtinPosts].sort((a, b) => b.date.localeCompare(a.date)).map((post) => builtinCard(post, lang));
+}
+
+/** One whole post, or undefined if there is no post with this slug. */
+export async function getPost(slug: string, lang: Locale): Promise<BlogArticle | undefined> {
+  const fromDrupal = await drupalPosts(lang);
+  if (fromDrupal?.length) {
+    if (!fromDrupal.some((post) => post.slug === slug)) return undefined;
+    const post = await drupalPost(slug, lang);
+    if (!post) return undefined;
+    return {
+      ...drupalCard(post),
+      body: post.body,
+      gallery: post.gallery.map((image) => ({ src: image.url, alt: image.alt, width: image.width, height: image.height, remote: true })),
+    };
+  }
+  const post = builtinPosts.find((item) => item.slug === slug);
+  return post ? builtinArticle(post, lang) : undefined;
+}
+
+/** Number of list pages (at least 1). */
+export async function getPageCount(lang: Locale): Promise<number> {
+  return Math.max(1, Math.ceil((await getPosts(lang)).length / POSTS_PER_PAGE));
+}
+
+/** The posts on one page of the list (page numbers start at 1). */
+export async function getPostsPage(page: number, lang: Locale): Promise<BlogCard[]> {
+  const start = (page - 1) * POSTS_PER_PAGE;
+  return (await getPosts(lang)).slice(start, start + POSTS_PER_PAGE);
+}
+
+/** Other posts to show under a post: the ones published right after it, then wrapping round. */
+export async function getRelatedPosts(slug: string, lang: Locale, count = RELATED_POSTS): Promise<BlogCard[]> {
+  const all = await getPosts(lang);
+  const index = all.findIndex((post) => post.slug === slug);
+  const others = [...all.slice(index + 1), ...all.slice(0, Math.max(index, 0))];
+  return others.slice(0, count);
+}
+
+/** "22 September 2026" / "٢٢ سبتمبر ٢٠٢٦" style date, written for the language. */
+export function formatPostDate(date: string, lang: Locale): string {
+  return new Intl.DateTimeFormat(lang === "ar" ? "ar-SA-u-ca-gregory" : "en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${date}T00:00:00Z`));
+}
+
+/** URL of a list page: page 1 is /blogs, later pages are /blogs/page/2, /blogs/page/3… */
+export const blogPagePath = (page: number) => (page <= 1 ? "/blogs" : `/blogs/page/${page}`);
+
+export const blogPostPath = (slug: string) => `/blogs/${slug}`;
+
+/* -------------------------------------------- built-in posts (fallback) */
+
+type BuiltinText = { title: string; excerpt: string; body: string[] };
+
+type BuiltinPost = {
+  slug: string;
+  /** Photo in /public. */
+  image: string;
+  date: string;
+  en: BuiltinText;
+  ar: BuiltinText;
+};
+
+const escapeHtml = (text: string) =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+const builtinCard = (post: BuiltinPost, lang: Locale): BlogCard => ({
+  slug: post.slug,
+  date: post.date,
+  title: post[lang].title,
+  excerpt: post[lang].excerpt,
+  image: post.image,
+  imageAlt: "",
+  remote: false,
+});
+
+const builtinArticle = (post: BuiltinPost, lang: Locale): BlogArticle => ({
+  ...builtinCard(post, lang),
+  body: post[lang].body.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("\n"),
+  gallery: [],
+});
+
+/** Shown when Drupal has no posts or can't be reached. `date` is the publish date (YYYY-MM-DD). */
+const builtinPosts: BuiltinPost[] = [
   {
     slug: "jeddah-yacht-club",
     image: "/images/blogs/jeddah-yacht-club.jpg",
@@ -234,45 +406,3 @@ const posts: BlogPost[] = [
     },
   },
 ];
-
-/** All posts, newest first. */
-export function getPosts(): BlogPost[] {
-  return [...posts].sort((a, b) => b.date.localeCompare(a.date));
-}
-
-export function getPost(slug: string): BlogPost | undefined {
-  return posts.find((post) => post.slug === slug);
-}
-
-export function getPageCount(): number {
-  return Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE));
-}
-
-/** The posts on one page of the list (page numbers start at 1). */
-export function getPostsPage(page: number): BlogPost[] {
-  const start = (page - 1) * POSTS_PER_PAGE;
-  return getPosts().slice(start, start + POSTS_PER_PAGE);
-}
-
-/** Other posts to show under a post: the ones published right after it, then wrapping round. */
-export function getRelatedPosts(slug: string, count = RELATED_POSTS): BlogPost[] {
-  const all = getPosts();
-  const index = all.findIndex((post) => post.slug === slug);
-  const others = [...all.slice(index + 1), ...all.slice(0, Math.max(index, 0))];
-  return others.slice(0, count);
-}
-
-/** "22 September 2026" / "٢٢ سبتمبر ٢٠٢٦" style date, written for the language. */
-export function formatPostDate(date: string, lang: Locale): string {
-  return new Intl.DateTimeFormat(lang === "ar" ? "ar-SA-u-ca-gregory" : "en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(`${date}T00:00:00Z`));
-}
-
-/** URL of a list page: page 1 is /blogs, later pages are /blogs/page/2, /blogs/page/3… */
-export const blogPagePath = (page: number) => (page <= 1 ? "/blogs" : `/blogs/page/${page}`);
-
-export const blogPostPath = (slug: string) => `/blogs/${slug}`;

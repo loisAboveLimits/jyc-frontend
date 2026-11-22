@@ -9,11 +9,16 @@ import InsideGallery from "@/components/about/InsideGallery";
 import Team from "@/components/about/Team";
 import { TeamFallback, type TeamProps } from "@/components/about/TeamParts";
 import DrupalHero from "@/components/DrupalHero";
+import DrupalFAQ from "@/components/DrupalFAQ";
+import DrupalGallery from "@/components/DrupalGallery";
 import Faq from "@/components/Faq";
+import { FAQ_TERM_IDS } from "@/lib/faq";
 import { mainPageMetadata, type LangParams } from "@/components/MainPage";
 import { PAGE_NODE_IDS } from "@/lib/banners";
 import { getDictionary } from "@/lib/dictionaries";
 import { isLocale } from "@/lib/i18n";
+
+import DrupalSection from "@/components/DrupalSection";
 
 type Props = { params: LangParams };
 
@@ -55,9 +60,14 @@ export default async function AboutPage({ params }: Props) {
         dict={dict}
         fallback={<AboutHero dict={dict} />}
       />
-      <Heritage lang={lang} dict={dict} />
-      <AcademyCards lang={lang} dict={dict} />
-      <InsideGallery dict={dict} />
+
+      <DrupalSection nodeId={31} lang={lang} fallback={<Heritage lang={lang} dict={dict} />} />  
+      
+      <DrupalSection nodeId={32} lang={lang} fallback={<AcademyCards lang={lang} dict={dict} />} />  
+      
+
+      {/* "Take a look inside": Drupal gallery (Galleries node 97); the built-in collage if it's missing */}
+      <DrupalGallery nodeId={97} lang={lang} dict={dict} fallback={<InsideGallery dict={dict} />} />
       {/*
         The Swiper slider can only run in the browser, so it must stay inside
         this Suspense boundary or `next build` fails. The fallback is the same
@@ -66,8 +76,16 @@ export default async function AboutPage({ params }: Props) {
       <Suspense fallback={<TeamFallback {...team} />}>
         <Team {...team} />
       </Suspense>
-      <Experience lang={lang} dict={dict} />
-      <Faq title={dict.about.faq.title} items={dict.about.faq.items} group="about-faq" />
+
+    
+      <DrupalSection nodeId={65} lang={lang} fallback={<Experience lang={lang} dict={dict} />} /> 
+
+      <DrupalFAQ
+        termId={FAQ_TERM_IDS.about}
+        lang={lang}
+        title={dict.about.faq.title}
+        fallback={<Faq title={dict.about.faq.title} items={dict.about.faq.items} group="about-faq" />}
+      />
     </main>
   );
 }
