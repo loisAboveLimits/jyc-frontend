@@ -17,6 +17,7 @@ import { isLocale, localizedHref } from "@/lib/i18n";
 
 import DrupalSection from "@/components/DrupalSection";
 
+
 type Props = { params: Promise<{ lang: string }> };
 
 // This page needs the language from the URL before it can render anything,
