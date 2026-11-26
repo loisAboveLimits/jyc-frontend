@@ -46,10 +46,10 @@ export default function MainNav({
   }, [open]);
 
   return (
-    <nav aria-label={navLabel} className="relative xl:flex-1 drp-view">
-      <div className="flex items-center justify-end gap-2 rounded-full bg-white/15 p-1.5 shadow-lg shadow-black/10 backdrop-blur-md xl:justify-between xl:gap-4 xl:p-2">
+    <nav aria-label={navLabel} className="relative min-w-0 xl:flex-1 drp-view">
+      <div className="flex items-center justify-end gap-2 rounded-full bg-white/15 p-1.5 shadow-lg shadow-black/10 backdrop-blur-md xl:justify-between xl:gap-2 xl:p-2 2xl:gap-4">
         {/* Desktop links */}
-        <ul className="hidden items-center xl:flex">
+        <ul className="hidden min-w-0 items-center xl:flex">
           {items.map((item) => {
             const active = isActive(item.path);
             return (
@@ -57,7 +57,7 @@ export default function MainNav({
                 <Link
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`block whitespace-nowrap rounded-full px-4 py-2.5 text-[17px] transition-colors ltr:pt-[calc(0.625rem+0.24em)] 2xl:px-5 ${
+                  className={`block whitespace-nowrap rounded-full px-3 py-2.5 text-[15px] transition-colors 2xl:px-3.5 2xl:text-base ${
                     active
                       ? "bg-gold font-bold text-white shadow"
                       : "text-white/90 hover:bg-white/10 hover:text-white"
@@ -99,7 +99,7 @@ export default function MainNav({
                 href={item.href}
                 onClick={() => setOpen(false)}
                 aria-current={active ? "page" : undefined}
-                className={`block rounded-full px-5 py-3 text-lg transition-colors ltr:pt-[calc(0.75rem+0.24em)] ${
+                className={`block rounded-full px-5 py-3 text-lg transition-colors ${
                   active ? "bg-gold font-bold text-white" : "text-white/90 hover:bg-white/10"
                 }`}
               >

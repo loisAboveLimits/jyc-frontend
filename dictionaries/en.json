@@ -11,6 +11,7 @@
     "yachtClub": "The Yacht Club",
     "marina": "The Marina",
     "academy": "The Academy",
+    "marinaWalk": "Marina Walk",
     "blogs": "Blogs",
     "leasing": "Leasing",
     "contact": "Contact Us"
@@ -692,6 +693,126 @@
       "text": "Learn more about our courses and marine experiences. Send us your details and the Academy team will help you find the right program.",
       "subject": "Academy enquiry",
       "imageAlt": "The Academy reception"
+    }
+  },
+  "marinaWalk": {
+    "hero": {
+      "title": "Marina Walk",
+      "text": "Discover Marina Walk, a vibrant waterfront destination offering exceptional dining, shopping and leisure experiences, complemented by stunning marina views and a welcoming atmosphere.",
+      "intro": "Indulge in gourmet dishes crafted with the finest ingredients. Every meal is a masterpiece waiting to be enjoyed whether you’re craving a taste of home or an adventurous new experience."
+    },
+    "overview": {
+      "text": "Your waterfront destination at Marina Walk, where the beauty of the Red Sea meets exceptional dining, entertainment, and lifestyle experiences, creating unforgettable moments against stunning marina views.",
+      "imageAlt": "Marina Walk promenade at night, lit with string lights and full of visitors",
+      "stats": [
+        {
+          "value": "10+",
+          "label": "Restaurants"
+        },
+        {
+          "value": "02+",
+          "label": "Cafes"
+        },
+        {
+          "value": "03+",
+          "label": "Shops"
+        }
+      ]
+    },
+    "restaurants": {
+      "title": "Our Restaurants",
+      "weekdays": "Weekdays",
+      "weekend": "Weekend",
+      "reserve": "Make a Reservation",
+      "viewAll": "View All",
+      "showLess": "Show Less",
+      "items": [
+        {
+          "name": "Sezione",
+          "location": "Saudi Arabia, Jeddah",
+          "weekdays": "5 pm to 1:30 am",
+          "weekend": "3 pm to 1:30 am",
+          "text": "Sezione Restaurant at Jeddah Yacht Club welcomes you."
+        },
+        {
+          "name": "Sezione",
+          "location": "Saudi Arabia, Jeddah",
+          "weekdays": "5 pm to 1:30 am",
+          "weekend": "3 pm to 1:30 am",
+          "text": "Sezione Restaurant at Jeddah Yacht Club welcomes you."
+        },
+        {
+          "name": "Sezione",
+          "location": "Saudi Arabia, Jeddah",
+          "weekdays": "5 pm to 1:30 am",
+          "weekend": "3 pm to 1:30 am",
+          "text": "Sezione Restaurant at Jeddah Yacht Club welcomes you."
+        },
+        {
+          "name": "Sezione",
+          "location": "Saudi Arabia, Jeddah",
+          "weekdays": "5 pm to 1:30 am",
+          "weekend": "3 pm to 1:30 am",
+          "text": "Sezione Restaurant at Jeddah Yacht Club welcomes you."
+        },
+        {
+          "name": "Sezione",
+          "location": "Saudi Arabia, Jeddah",
+          "weekdays": "5 pm to 1:30 am",
+          "weekend": "3 pm to 1:30 am",
+          "text": "Sezione Restaurant at Jeddah Yacht Club welcomes you."
+        },
+        {
+          "name": "Sezione",
+          "location": "Saudi Arabia, Jeddah",
+          "weekdays": "5 pm to 1:30 am",
+          "weekend": "3 pm to 1:30 am",
+          "text": "Sezione Restaurant at Jeddah Yacht Club welcomes you."
+        },
+        {
+          "name": "Sezione",
+          "location": "Saudi Arabia, Jeddah",
+          "weekdays": "5 pm to 1:30 am",
+          "weekend": "3 pm to 1:30 am",
+          "text": "Sezione Restaurant at Jeddah Yacht Club welcomes you."
+        },
+        {
+          "name": "Sezione",
+          "location": "Saudi Arabia, Jeddah",
+          "weekdays": "5 pm to 1:30 am",
+          "weekend": "3 pm to 1:30 am",
+          "text": "Sezione Restaurant at Jeddah Yacht Club welcomes you."
+        },
+        {
+          "name": "Sezione",
+          "location": "Saudi Arabia, Jeddah",
+          "weekdays": "5 pm to 1:30 am",
+          "weekend": "3 pm to 1:30 am",
+          "text": "Sezione Restaurant at Jeddah Yacht Club welcomes you."
+        }
+      ]
+    },
+    "shops": {
+      "title": "Our Shops",
+      "text": "Enjoy a distinctive shopping experience featuring a diverse selection of carefully curated brands",
+      "items": [
+        {
+          "title": "95 Celsius",
+          "text": "Join us in navigating the extraordinary Red Sea!"
+        },
+        {
+          "title": "Jeddah Yacht Club",
+          "text": "Step into our iconic clubhouse and explore the unique amenities."
+        },
+        {
+          "title": "Fire Boat",
+          "text": "Experience the thrill of a high-powered ride-speed, water, and excitement all in one."
+        },
+        {
+          "title": "Riva",
+          "text": "Join us in navigating the extraordinary Red Sea!"
+        }
+      ]
     }
   },
   "blogs": {

@@ -29,6 +29,8 @@ export function parse(value: string) {
     target,
     start: isYear ? Math.floor(target / 100) * 100 : 0,
     decimals: number.split(".")[1]?.length ?? 0,
+    // "02+" keeps its leading zero while counting.
+    digits: /^0\d/.test(number) ? number.split(".")[0].length : 1,
     grouped: number.includes(","),
   };
 }
@@ -76,6 +78,7 @@ export default function CountUp({ value, duration = 1800 }: Props) {
 
   const amount = parsed.start + (parsed.target - parsed.start) * progress;
   const current = amount.toLocaleString("en-US", {
+    minimumIntegerDigits: parsed.digits,
     minimumFractionDigits: parsed.decimals,
     maximumFractionDigits: parsed.decimals,
     useGrouping: parsed.grouped,

@@ -28,7 +28,8 @@ export type TripLabels = {
 };
 
 export type TripsProps = {
-  eyebrowText: string;
+  /** Small label above the title (optional). */
+  eyebrowText?: string;
   title: string;
   text: string;
   trips: Trip[];
@@ -115,8 +116,8 @@ export function TripsFrame({
               <ChevronRightIcon className="rtl:rotate-180" />
             </button>
           </div>
-          <p className={`${eyebrow} mt-8`}>{eyebrowText}</p>
-          <h2 className="mt-4 text-4xl font-bold leading-tight sm:text-[44px] sm:leading-[1.2]">
+          {eyebrowText && <p className={`${eyebrow} mt-8`}>{eyebrowText}</p>}
+          <h2 className={`${eyebrowText ? "mt-4" : "mt-8"} text-4xl font-bold leading-tight sm:text-[44px] sm:leading-[1.2]`}>
             {title}
           </h2>
           <p className="mt-10 text-lg leading-relaxed sm:text-2xl sm:leading-[1.6]">{text}</p>

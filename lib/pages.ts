@@ -9,6 +9,7 @@ export const mainPages = [
   { key: "yachtClub", path: "/yacht-club" },
   { key: "marina", path: "/marina" },
   { key: "academy", path: "/academy" },
+  { key: "marinaWalk", path: "/marina-walk" },
   { key: "blogs", path: "/blogs" },
   { key: "leasing", path: "/leasing" },
   { key: "contact", path: "/contact" },

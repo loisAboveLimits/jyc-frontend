@@ -43,7 +43,7 @@ export default async function SiteHeader({ lang, dict }: Props) {
         </div>
 
         {/* Logo + navigation */}
-        <div className="mt-1 flex items-center justify-between gap-3 sm:gap-6 xl:gap-16">
+        <div className="mt-1 flex items-center justify-between gap-3 sm:gap-6">
           <Link href={localizedHref(lang, "/")} className="shrink-0">
             <Image
               src="/images/logo.svg"
@@ -69,7 +69,7 @@ export default async function SiteHeader({ lang, dict }: Props) {
             <LanguageSwitcher
               lang={lang}
               ariaLabel={dict.switcher.ariaLabel}
-              className="flex h-11 items-center gap-2 rounded-full px-2.5 pt-[0.24em] text-[15px] font-semibold text-white hover:bg-white/10 [&>svg]:-translate-y-[0.12em]"
+              className="flex h-11 items-center gap-2 rounded-full px-2.5 text-[15px] font-semibold text-white hover:bg-white/10"
             >
               <GlobeIcon />
               {dict.switcher.label}
