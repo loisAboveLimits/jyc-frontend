@@ -6,6 +6,23 @@ export const DRUPAL_BASE_URL = (
   process.env.DRUPAL_BASE_URL ?? "http://localhost/jyc/new/backend"
 ).replace(/\/+$/, "");
 
+/**
+ * Drupal's own origin (scheme + host), e.g. http://13.62.245.228.
+ * Drupal answers with absolute file URLs on this origin. Those can't be loaded
+ * by the browser on the HTTPS site (Mixed Content, and an IP can't be upgraded
+ * to HTTPS), so drupalFetch strips the origin and the browser asks this site
+ * for /sites/... instead; next.config.ts proxies /sites/* to Drupal.
+ */
+export const DRUPAL_ORIGIN = new URL(DRUPAL_BASE_URL).origin;
+
+/** Every spelling of the Drupal origin that can appear in a JSON body ("/" may be escaped as "\/"). */
+const ORIGIN_PATTERN = new RegExp(
+  [DRUPAL_ORIGIN, DRUPAL_ORIGIN.replace(/\//g, "\\/")]
+    .map((origin) => origin.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join("|"),
+  "g",
+);
+
 /** How long to wait for Drupal before giving up (so a slow or missing backend can't stall the build). */
 const TIMEOUT_MS = 5000;
 
@@ -19,5 +36,7 @@ export async function drupalFetch<T>(path: string): Promise<T> {
   if (!res.ok) {
     throw new Error(`Drupal request failed: ${res.status} ${res.statusText} (${url})`);
   }
-  return (await res.json()) as T;
+  // Turn absolute Drupal URLs into same-origin paths (see DRUPAL_ORIGIN).
+  const body = (await res.text()).replace(ORIGIN_PATTERN, "");
+  return JSON.parse(body) as T;
 }
