@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { El_Messiri } from "next/font/google";
+import { Cairo, El_Messiri } from "next/font/google";
 import { notFound } from "next/navigation";
 import PageLoader from "@/components/PageLoader";
 import SiteFooter from "@/components/SiteFooter";
@@ -8,9 +8,16 @@ import SmoothScroll from "@/components/SmoothScroll";
 import { getDictionary } from "@/lib/dictionaries";
 import { getDirection, isLocale, locales } from "@/lib/i18n";
 
-// One font for the whole site. El Messiri covers both English and Arabic.
+// Headlines, titles and subtitles: El Messiri. Body text: Cairo.
+// Both cover English and Arabic. See --font-display / --font-sans in globals.css.
 const elMessiri = El_Messiri({
   variable: "--font-el-messiri",
+  subsets: ["latin", "arabic"],
+  display: "swap",
+});
+
+const cairo = Cairo({
+  variable: "--font-cairo",
   subsets: ["latin", "arabic"],
   display: "swap",
 });
@@ -56,7 +63,7 @@ export default async function LangLayout({
     <html
       lang={lang}
       dir={getDirection(lang)}
-      className={`${elMessiri.variable} h-full antialiased`}
+      className={`${elMessiri.variable} ${cairo.variable} h-full antialiased`}
     >
       {/* Header and footer are here so every page of the site gets them. */}
       <body className="relative flex min-h-full flex-col overflow-x-clip">

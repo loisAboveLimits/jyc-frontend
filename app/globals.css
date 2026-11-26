@@ -10,13 +10,33 @@
   --color-navy-soft: #1b2d3f;
   --color-teal: #319cad;
   --color-gold: #a8935e;
-  --font-sans: var(--font-el-messiri), Tahoma, Arial, sans-serif;
+  /* Body text: Cairo. Headings (h1–h6): El Messiri (font-display). */
+  --font-sans: var(--font-cairo), Tahoma, Arial, sans-serif;
+  --font-display: var(--font-el-messiri), var(--font-cairo), Tahoma, Arial, sans-serif;
 }
 
 body {
   background: var(--color-navy-deep);
   color: #ffffff;
   font-family: var(--font-sans);
+}
+
+/* Every heading (also headings inside Drupal content) uses the display font. */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+
+  /* Paragraphs and the main menu stay in the body font (Cairo). */
+  p,
+  nav {
+    font-family: var(--font-sans);
+  }
 }
 
 /* Smooth page scrolling is handled by components/SmoothScroll.tsx (Lenis). */

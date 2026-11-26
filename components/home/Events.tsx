@@ -56,7 +56,7 @@ export default function Events({
               key={index}
               className="flex flex-col overflow-hidden rounded-3xl bg-navy/85 shadow-xl shadow-black/20 backdrop-blur-sm"
             >
-              <p className="flex items-center gap-4 bg-teal px-5 py-2.5">
+              <p className="flex items-center gap-4 bg-teal px-5 py-2.5 text-sm">
                 <CalendarIcon className="h-[26px] w-auto shrink-0" />
                 <span>{event.date}</span>
               </p>
