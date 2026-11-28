@@ -80,6 +80,7 @@ th{color:var(--gold2);font-weight:600;font-size:14px}
 td:first-child{font-weight:600}
 td.num,th.num{text-align:right;white-space:nowrap}
 .scroll{overflow-x:auto}
+@media (min-width:601px){.api td:first-child,.api th:first-child{width:36%}.api td:first-child code{overflow-wrap:normal;word-break:normal;white-space:nowrap}}
 ul.tight{margin:10px 0;padding-left:20px}ul.tight li{margin:4px 0}
 .foot{padding:28px 0 40px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
 @media (max-width:860px){.cover-grid,.cols{grid-template-columns:minmax(0,1fr)}}
@@ -421,6 +422,7 @@ ul.tight{margin:10px 0;padding-left:20px}ul.tight li{margin:4px 0}
     <a href="#media">8. Photos &amp; video</a>
     <a href="#help">9. Troubleshooting</a>
     <a href="#ref">10. Quick reference</a>
+    <a href="#api">11. APIs</a>
   </div>
 </nav>
 
@@ -807,6 +809,64 @@ ul.tight{margin:10px 0;padding-left:20px}ul.tight li{margin:4px 0}
       </ul>
       <div class="note"><strong>Need help?</strong> Contact the web team with the page address, the item ID and a screenshot.</div>
     </div>
+  </div>
+</section>
+
+<section class="band" id="api">
+  <div class="wrap">
+    <h2>11. APIs (for developers)</h2>
+    <p>The website never shows Drupal pages directly: it reads content from these addresses and builds the pages itself. Editors don't need them; they are listed here for the web team. All Drupal APIs answer in JSON, are public (they only return published content), and give the Arabic version when <code>?lang=ar</code> is added.</p>
+
+    <h3>Drupal APIs (custom module "JYC API")</h3>
+    <p>Add each path to <code>http://13.62.245.228</code>.</p>
+    <div class="scroll">
+    <table class="stack api">
+      <thead><tr><th>Address</th><th>Returns</th><th>Used on the website for</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET /api/menu/main</code></td><td>The menu's links: titles and paths (without language)</td><td>Main navigation on every page</td></tr>
+        <tr><td><code>GET /api/banners/{page ID}</code></td><td>The banners attached to a Page: titles, caption, image or video</td><td>Hero slider (Home) and page banners</td></tr>
+        <tr><td><code>GET /api/page/{page ID}</code></td><td>A Page's Main Title and Content</td><td>Page introductions, e.g. About Us</td></tr>
+        <tr><td><code>GET /api/section/{section ID}</code></td><td>A Section's Main Title, Content (HTML) and Main Image</td><td>The designed blocks inside pages (chapter 3)</td></tr>
+        <tr><td><code>GET /api/block/{block ID}</code></td><td>A content block's body (by ID or UUID)</td><td>Footer columns, copyright, Yacht Club statistics</td></tr>
+        <tr><td><code>GET /api/trips</code></td><td>All published Trips</td><td>"Book your Experience" on Home</td></tr>
+        <tr><td><code>GET /api/events</code></td><td>Events that haven't ended, earliest first (<code>?limit=4</code> for the first 4)</td><td>"Upcoming Events" on Home</td></tr>
+        <tr><td><code>GET /api/blogs</code></td><td>All published posts without their body, newest first</td><td>Blogs list, latest posts on Home, search</td></tr>
+        <tr><td><code>GET /api/blogs/{slug}</code></td><td>One post with its body and gallery</td><td>Each post's page, <code>/blogs/{slug}</code></td></tr>
+        <tr><td><code>GET /api/faq/{category ID}</code></td><td>The FAQs of one category, by Weigth (1 About, 2 Marina, 3 Contact)</td><td>FAQ sections</td></tr>
+        <tr><td><code>GET /api/gallery/{gallery ID}</code></td><td>A gallery's images and videos, in order</td><td>"Take a look inside" (97), "The Academy In Action" (113)</td></tr>
+        <tr><td><code>GET /api/testimonies</code></td><td>Published Testimonies</td><td>"Visitors' Experience" on The Yacht Club</td></tr>
+        <tr><td><code>GET /api/courses</code></td><td>Published Courses</td><td>Course cards on The Academy</td></tr>
+        <tr><td><code>POST /api/webform/{form ID}</code></td><td>Saves a form submission (the form's own access rules apply)</td><td>Contact form and newsletter sign-up</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Drupal core JSON:API</h3>
+    <div class="scroll">
+    <table class="stack api">
+      <thead><tr><th>Address</th><th>Returns</th><th>Used on the website for</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET /jsonapi/node/outlets</code> (<code>/ar/jsonapi/…</code> for Arabic)</td><td>Published Outlets with their Type and Main Image</td><td>Marina Walk: the counters, "Our Restaurants" and "Our Shops"</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Website APIs (Next.js)</h3>
+    <p>Add each path to the website's own address.</p>
+    <div class="scroll">
+    <table class="stack api">
+      <thead><tr><th>Address</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET /api/search?q=…&amp;lang=en</code></td><td>The header search: finds the words on every page and returns links that open the page at the match</td></tr>
+        <tr><td><code>GET /api/revalidate?secret=…</code></td><td>Refreshes the website's copy of Drupal content straight away instead of within the hour. Add <code>&amp;tag=drupal-events</code> (or another kind) to refresh only one kind. Needs the secret set as <code>DRUPAL_REVALIDATE_SECRET</code>.</td></tr>
+        <tr><td><code>/manual</code></td><td>This manual, for Drupal administrators only. Signing in (<code>/manual/login</code>) checks the account with Drupal; <code>/manual/logout</code> signs out.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Admin tool</h3>
+    <p><code>/admin/content/blog-import</code> (<kbd>Import content</kbd>) is part of the same module: it imports Blogs, Courses, FAQs, Team members and Testimonies in bulk from a <code>.tar.gz</code> archive (with <code>posts.json</code>, <code>courses.json</code>, <code>faqs.json</code>, <code>teams.json</code> or <code>testimonies.json</code>, plus an <code>images/</code> folder where needed). Administrators only.</p>
+    <div class="note"><strong>Changing an API?</strong> The website expects these exact addresses and fields. Changing a content type's fields, a term name or an item ID used above can empty a section of the website; check with the web team first.</div>
   </div>
 </section>
 
