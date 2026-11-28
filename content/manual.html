@@ -19,8 +19,8 @@ LAYOUT: cover band with logo, sticky section links, then numbered chapters in on
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Cairo,Tahoma,Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"El Messiri",Cairo,serif;line-height:1.15;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Cairo,Inter,Tahoma,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"El Messiri",Lora,Cairo,serif;line-height:1.15;text-wrap:balance;margin:0}
 h1{font-size:clamp(34px,5vw,52px);font-weight:700}
 h2{font-size:clamp(28px,3.4vw,38px);color:var(--teal);font-weight:700}
 h3{font-size:22px;color:var(--gold2);font-weight:600;margin-top:28px}
@@ -84,11 +84,15 @@ ul.tight{margin:10px 0;padding-left:20px}ul.tight li{margin:4px 0}
 .foot{padding:28px 0 40px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
 @media (max-width:860px){.cover-grid,.cols{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--gold2);font-weight:600}.stack td:empty{display:none}.row2{grid-template-columns:1fr}}
+@page{size:A4;margin:14mm 12mm}
 @media print{
+  .scroll{overflow:visible}.cover{padding:24px 0 32px}.cover-grid{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr 1fr}
+  h2{color:#1f7f8f}a{color:#1f7f8f}th{color:#7d6a38}.blk{color:#eef3f6}
   :root{--bg:#fff;--band:#fff;--card:#f5f7f9;--line:#d5dde4;--ink:#10202e;--soft:#4a5d6c;--gold2:#7d6a38}
   .cover{background:#06192a!important;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .cover .lede,.facts dt{color:#c9d5de}.facts{background:#112d45}
-  .toc{display:none}.band{break-inside:auto;padding:24px 0}.type,.note,table{break-inside:avoid}
+  .toc{display:none}.band{break-inside:auto;padding:22px 0}.note,tr,.steps li,.blk{break-inside:avoid}h2,h3,.where{break-after:avoid}
+  .type h3{color:#06192a}.type{background:#f5f7f9}pre{background:#eef2f5;white-space:pre-wrap;overflow:visible}pre code{color:#10202e}
   code,kbd{background:#eef2f5}
 }
 </style>
@@ -486,7 +490,7 @@ ul.tight{margin:10px 0;padding-left:20px}ul.tight li{margin:4px 0}
         <tr><td>The Yacht Club <code>/yacht-club</code></td><td>The Yacht Club - EN (7)</td><td>Sections 109 Features, 110 Experience; Testimonies; content block 6 (statistics)</td></tr>
         <tr><td>The Marina <code>/marina</code></td><td>JYC Marina - EN (9)</td><td>Sections 111 Cards, 112 Ports; FAQ category Marina</td></tr>
         <tr><td>The Academy <code>/academy</code></td><td>The Academy - EN (10)</td><td>Sections 120 Sanctuary, 121 Beacon; Courses; Gallery 113 The Academy In Action</td></tr>
-        <tr><td>Marina Walk <code>/marina-walk</code></td><td>Not connected yet</td><td>Text is built into the website for now; only the menu link is in Drupal</td></tr>
+        <tr><td>Marina Walk <code>/marina-walk</code></td><td>Built into the website</td><td>Outlets: the Restaurants / Cafes / Shops counters, the "Our Restaurants" cards and the "Our Shops" slider. Hero and intro text are built in.</td></tr>
         <tr><td>Blogs <code>/blogs</code></td><td>Blogs - EN (11)</td><td>All published Blogs, 9 per page; each post at <code>/blogs/…</code></td></tr>
         <tr><td>Leasing <code>/leasing</code></td><td>Leasing - EN (12)</td><td>Page 12</td></tr>
         <tr><td>Contact Us <code>/contact</code></td><td>Contact Us - EN (13)</td><td>FAQ category Contact; the contact form's messages go to Webforms</td></tr>
@@ -619,6 +623,29 @@ ul.tight{margin:10px 0;padding-left:20px}ul.tight li{margin:4px 0}
       <p>The Blogs page shows 9 posts per page, and each post suggests 4 related posts underneath.</p>
     </div>
 
+    <div class="type" id="t-outlets">
+      <h3>Outlets <span class="tag">Marina Walk</span></h3>
+      <p class="where">Restaurants, cafes and shops on the Marina Walk page.</p>
+      <table class="stack"><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody>
+        <tr><td>Title</td><td>The outlet's name, shown on its card.</td></tr>
+        <tr><td>Type</td><td>Restaurants, Cafes or Shops (the Outlets vocabulary). Decides where the outlet shows and which counter it adds to.</td></tr>
+        <tr><td>Content: Summary</td><td>The short text on the card. Click <kbd>Edit summary</kbd> to write it; without it the card uses the start of Content.</td></tr>
+        <tr><td>Content</td><td>Full description.</td></tr>
+        <tr><td>Location</td><td>Where to find it, e.g. "Ground floor, Marina Walk".</td></tr>
+        <tr><td>Weekdays timing</td><td>Opening hours on weekdays, e.g. "5 pm to 1:30 am".</td></tr>
+        <tr><td>Weekends timing</td><td>Opening hours at the weekend.</td></tr>
+        <tr><td>Main Image</td><td>The card photo.</td></tr>
+        <tr><td>Booking link</td><td>Where "Make a Reservation" (restaurants) or "Learn More" (shops) goes. A full address (<code>https://…</code>) opens in a new tab; leave it empty if there is none.</td></tr>
+        <tr><td>Gallery, Map link</td><td>Extra photos and a Google Maps link. Kept in Drupal; not shown on the website yet.</td></tr>
+      </tbody></table>
+      <ul class="tight">
+        <li><strong>Counters:</strong> the Restaurants, Cafes and Shops figures count the published outlets of each type, shown as "05+".</li>
+        <li><strong>Our Restaurants</strong> shows the first 6 restaurants; <kbd>View All</kbd> adds the rest below. <strong>Our Shops</strong> shows all shops in a slider. Cafes are counted but not listed yet.</li>
+        <li>Outlets appear in the order they were created, oldest first.</li>
+        <li>The terms are under <kbd>Structure</kbd> › <kbd>Taxonomy</kbd> › <kbd>Outlets</kbd>. Don't rename the English terms "Restaurants", "Cafes" and "Shops": the website finds them by those names. Their Arabic translations can change freely.</li>
+      </ul>
+    </div>
+
     <div class="type" id="t-faq">
       <h3>FAQ</h3>
       <p class="where">Questions on About Us, The Marina and Contact Us.</p>
@@ -716,7 +743,7 @@ ul.tight{margin:10px 0;padding-left:20px}ul.tight li{margin:4px 0}
         <tr><td>Banner video</td><td>Landscape 16:9</td><td>MP4, 1920 × 1080, under 20 MB, 10–30 s</td><td>No sound needed; it plays muted</td></tr>
         <tr><td>Section photos</td><td>As the existing photo</td><td>1600 px wide</td><td>Replace like for like to keep the layout</td></tr>
         <tr><td>Blog main image</td><td>Landscape</td><td>1600 × 1000</td><td>Also used as the post banner</td></tr>
-        <tr><td>Trips, Events, Courses</td><td>Landscape</td><td>1200 × 800</td><td>Cropped to the card, keep the subject centred</td></tr>
+        <tr><td>Trips, Events, Courses, Outlets</td><td>Landscape</td><td>1200 × 800</td><td>Cropped to the card, keep the subject centred</td></tr>
         <tr><td>Teams</td><td>Upright or square</td><td>800 × 1000</td><td>Face in the upper middle</td></tr>
         <tr><td>Galleries</td><td>Any</td><td>1600 px on the long side</td><td>Opens full size when clicked</td></tr>
       </tbody>
@@ -736,6 +763,7 @@ ul.tight{margin:10px 0;padding-left:20px}ul.tight li{margin:4px 0}
       <tbody>
         <tr><td>My change isn't on the website</td><td>Wait up to an hour (chapter 2) and reload. Still old? Ask the web team to refresh the site.</td></tr>
         <tr><td>A new item doesn't show</td><td>Is it Published? Is the Arabic translation there (for <code>/ar</code>)? For banners: is Reference set to the right Page? For FAQ: is the category set?</td></tr>
+        <tr><td>An outlet is missing, or a counter is wrong</td><td>Is the outlet Published, and is its Type set (Restaurants, Cafes or Shops)? Has an English term been renamed? Wait up to an hour after saving.</td></tr>
         <tr><td>An event disappeared</td><td>Its end date has passed. Edit the Date if that is wrong.</td></tr>
         <tr><td>The layout of a section looks broken</td><td>A class code was changed or deleted in the HTML. Paste back your saved copy (chapter 5), or use the <kbd>Revisions</kbd> tab to restore the previous version.</td></tr>
         <tr><td>Home and Marina Walk are both highlighted</td><td>The Marina Walk menu link points to <code>/</code>. Change it to <code>/marina-walk</code>.</td></tr>
@@ -760,6 +788,7 @@ ul.tight{margin:10px 0;padding-left:20px}ul.tight li{margin:4px 0}
         <tr><td>Media library</td><td><code>/admin/content/media</code></td></tr>
         <tr><td>Footer blocks</td><td><code>/admin/content/block</code></td></tr>
         <tr><td>Main menu</td><td><code>/admin/structure/menu/manage/main</code></td></tr>
+        <tr><td>Outlets types</td><td><code>/admin/structure/taxonomy/manage/outlets/overview</code></td></tr>
         <tr><td>FAQ categories</td><td><code>/admin/structure/taxonomy/manage/faq_taxonomy/overview</code></td></tr>
         <tr><td>Form messages</td><td><code>/admin/structure/webform</code> › Results</td></tr>
       </tbody></table>
@@ -784,7 +813,7 @@ ul.tight{margin:10px 0;padding-left:20px}ul.tight li{margin:4px 0}
 </main>
 
 <footer class="foot">
-  <div class="wrap">Jeddah Yacht Club &amp; Marina · Website content manual · November 2026. Item IDs and names reflect the Drupal content at that date.</div>
+  <div class="wrap">Jeddah Yacht Club &amp; Marina · Website content manual · November 2026. Item IDs and names reflect the Drupal content at that date. Outlets added 28 November 2026.</div>
 </footer>
 
 </body>
