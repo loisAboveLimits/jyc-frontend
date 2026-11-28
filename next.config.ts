@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
+  // The editors' manual (app/manual/route.ts) reads this file at run time.
+  outputFileTracingIncludes: {
+    "/manual": ["./content/manual.html"],
+  },
   // Drupal files (images, videos, image styles) are served through this site,
   // so the HTTPS pages never request http://<Drupal IP> directly (Mixed Content).
   async rewrites() {
