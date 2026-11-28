@@ -13,7 +13,7 @@ export type PaginationLabels = {
 };
 
 const item =
-  "grid size-11 place-items-center rounded-full text-base font-semibold transition-colors ltr:pt-[0.2em]";
+  "grid size-11 place-items-center rounded-full text-base font-semibold transition-colors";
 
 /**
  * Page numbers for the blog list, with previous / next arrows.

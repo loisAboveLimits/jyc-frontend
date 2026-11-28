@@ -4,16 +4,15 @@
 export const container = "mx-auto w-full max-w-[1340px] px-5 sm:px-8";
 
 /**
- * Optical centring for English text. El Messiri's letters sit a little above
- * the middle of their line, so labels looked too high inside buttons. This
- * nudges the text down by 0.12em and keeps any icon exactly in the middle.
- * (Arabic letters are already centred, so it only applies left-to-right.)
- * Add `centerText` to any new button-like element that has no vertical padding.
+ * Optical centring for button-like text. Buttons, links and the menu use Cairo,
+ * whose letters already sit in the middle of the line, so no nudge is needed.
+ * (It used to push El Messiri text down by 0.12em.) Kept so existing
+ * `centerText` uses keep working; add a nudge here if the font changes again.
  */
-export const centerText = "ltr:pt-[0.24em] ltr:[&>svg]:-translate-y-[0.12em]";
+export const centerText = "";
 
 const pill =
-  "inline-flex min-h-11 items-center justify-center gap-3 rounded-full px-7 py-2 text-center font-semibold shadow-lg shadow-black/20 transition-colors ltr:pt-[calc(0.5rem+0.24em)] ltr:[&>svg]:-translate-y-[0.12em]";
+  "inline-flex min-h-11 items-center justify-center gap-3 rounded-full px-7 py-2 text-center font-semibold shadow-lg shadow-black/20 transition-colors";
 
 export const button = {
   gold: `${pill} bg-gold text-white hover:bg-teal`,

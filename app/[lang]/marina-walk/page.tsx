@@ -5,10 +5,15 @@ import Trips from "@/components/home/Trips";
 import { TripsFallback, type TripsProps } from "@/components/home/TripsParts";
 import { mainPageMetadata, type LangParams } from "@/components/MainPage";
 import Overview from "@/components/marina-walk/Overview";
-import Restaurants from "@/components/marina-walk/Restaurants";
+import Restaurants, { type Restaurant } from "@/components/marina-walk/Restaurants";
 import PageHero from "@/components/PageHero";
 import { getDictionary } from "@/lib/dictionaries";
 import { isLocale, localizedHref } from "@/lib/i18n";
+import { getOutletCounts, getOutlets } from "@/lib/outlets";
+
+import { PAGE_NODE_IDS } from "@/lib/banners";
+import DrupalHero from "@/components/DrupalHero";
+import DrupalSection from "@/components/DrupalSection";
 
 type Props = { params: LangParams };
 
@@ -33,18 +38,50 @@ export default async function MarinaWalkPage({ params }: Props) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
 
-  const dict = await getDictionary(lang);
+  const [dict, outletCounts, drupalRestaurants, drupalShops] = await Promise.all([
+    getDictionary(lang),
+    getOutletCounts(),
+    getOutlets("Restaurants", lang),
+    getOutlets("Shops", lang),
+  ]);
   const t = dict.marinaWalk;
   const contactHref = localizedHref(lang, "/contact");
+
+  // Restaurants: the Outlets in Drupal under the "Restaurants" term; the built-in
+  // sample list only when Drupal can't be reached or has none yet.
+  const restaurants: Restaurant[] = drupalRestaurants?.length
+    ? drupalRestaurants.map((outlet) => ({
+        name: outlet.title,
+        location: outlet.location,
+        weekdays: outlet.weekdays,
+        weekend: outlet.weekends,
+        text: outlet.text,
+        image: outlet.image?.url ?? RESTAURANT_IMAGE,
+        imageAlt: outlet.image?.alt ?? "",
+        remote: Boolean(outlet.image),
+        // "Make a Reservation": the outlet's Booking link in Drupal, or "#" when empty.
+        href: outlet.booking || "#",
+      }))
+    : t.restaurants.items.map((item) => ({ ...item, image: RESTAURANT_IMAGE, href: contactHref }));
 
   const shopsProps: TripsProps = {
     title: t.shops.title,
     text: t.shops.text,
-    trips: t.shops.items.map((item, index) => ({
-      ...item,
-      ...shopDetails[index % shopDetails.length],
-      href: contactHref,
-    })),
+    // Shops: the Outlets in Drupal under the "Shops" term ("Learn More" = the
+    // outlet's Booking link, or "#"); the built-in samples only without Drupal.
+    trips: drupalShops?.length
+      ? drupalShops.map((outlet) => ({
+          title: outlet.title,
+          text: outlet.text,
+          image: outlet.image?.url ?? shopDetails[0].image,
+          remote: Boolean(outlet.image),
+          href: outlet.booking || "#",
+        }))
+      : t.shops.items.map((item, index) => ({
+          ...item,
+          ...shopDetails[index % shopDetails.length],
+          href: contactHref,
+        })),
     labels: {
       previous: dict.common.previous,
       next: dict.common.next,
@@ -55,26 +92,37 @@ export default async function MarinaWalkPage({ params }: Props) {
 
   return (
     <main className="flex-1">
-      <PageHero
+
+      <DrupalHero
+        nodeId={PAGE_NODE_IDS.marinaWalk}
         lang={lang}
-        breadcrumb={{ home: dict.common.breadcrumbHome, label: dict.common.breadcrumbLabel }}
-        crumb={dict.nav.marinaWalk}
-        title={t.hero.title}
-        text={t.hero.text}
-        wideText
-        image="/images/marina-walk/hero.jpg"
-        intro={{ text: t.hero.intro }}
+        dict={dict}
+        fallback={
+          <div>
+            <PageHero
+              lang={lang}
+              breadcrumb={{ home: dict.common.breadcrumbHome, label: dict.common.breadcrumbLabel }}
+              crumb={dict.nav.marinaWalk}
+              title={t.hero.title}
+              text={t.hero.text}
+              wideText
+              image="/images/marina-walk/hero.jpg"
+              intro={{ text: t.hero.intro }}
+            />          
+          </div>
+        }
       />
-      <Overview dict={dict} />
+
+
+      <Overview dict={dict} counts={outletCounts} />
       <Restaurants
-        restaurants={t.restaurants.items.map((item) => ({ ...item, image: RESTAURANT_IMAGE, href: contactHref }))}
+        restaurants={restaurants}
         labels={{
           title: t.restaurants.title,
           weekdays: t.restaurants.weekdays,
           weekend: t.restaurants.weekend,
           reserve: t.restaurants.reserve,
           viewAll: t.restaurants.viewAll,
-          showLess: t.restaurants.showLess,
         }}
       />
       {/* The Swiper slider only runs in the browser, so it must stay inside Suspense. */}

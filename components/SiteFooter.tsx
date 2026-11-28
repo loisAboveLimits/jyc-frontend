@@ -165,7 +165,7 @@ export default function SiteFooter({ lang, dict }: Props) {
                     placeholder={t.emailPlaceholder}
                     className="h-11 w-full rounded-full bg-white/15 px-6 text-white placeholder:text-white/60 focus:outline-2 focus:outline-offset-2 focus:outline-teal"
                   />
-                  <WebformSubmit className="h-11 w-full rounded-full bg-gold font-bold text-white shadow-lg shadow-black/20 transition-colors hover:bg-teal ltr:pt-[0.24em]">
+                  <WebformSubmit className="h-11 w-full rounded-full bg-gold font-bold text-white shadow-lg shadow-black/20 transition-colors hover:bg-teal">
                     {t.subscribe}
                   </WebformSubmit>
                 </WebformForm>

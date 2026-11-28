@@ -16,7 +16,8 @@ export type Trip = {
   image: string;
   /** The photo comes from another server (Drupal): load it as it is. */
   remote?: boolean;
-  rating: number;
+  /** Stars, 0–5; leave out to show no stars (e.g. Marina Walk shops). */
+  rating?: number;
   href: string;
 };
 
@@ -54,18 +55,20 @@ export function TripCard({ trip, labels }: { trip: Trip; labels: TripLabels }) {
       </div>
       <div className="flex flex-1 flex-col px-6 pb-6 pt-4">
         <h3 className="text-2xl font-bold">{trip.title}</h3>
-        <div
-          role="img"
-          aria-label={labels.rating.replace("{rating}", String(trip.rating))}
-          className="mt-4 flex gap-0.5"
-        >
-          {[1, 2, 3, 4, 5].map((star) => (
-            <StarIcon
-              key={star}
-              className={`h-3 w-auto ${star <= trip.rating ? "text-gold" : "text-white/55"}`}
-            />
-          ))}
-        </div>
+        {trip.rating !== undefined && (
+          <div
+            role="img"
+            aria-label={labels.rating.replace("{rating}", String(trip.rating))}
+            className="mt-4 flex gap-0.5"
+          >
+            {[1, 2, 3, 4, 5].map((star) => (
+              <StarIcon
+                key={star}
+                className={`h-3 w-auto ${star <= (trip.rating ?? 0) ? "text-gold" : "text-white/55"}`}
+              />
+            ))}
+          </div>
+        )}
         <p className="mb-6 mt-2 leading-snug text-white/90">{trip.text}</p>
         <Link
           href={trip.href}
