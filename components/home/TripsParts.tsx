@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ChevronLeftIcon, ChevronRightIcon, StarIcon } from "@/components/icons";
+import { ChevronLeftIcon, ChevronRightIcon, PinIcon, StarIcon } from "@/components/icons";
 import { arrowButton, button, container, eyebrow } from "@/components/ui";
 
 /**
@@ -18,6 +18,9 @@ export type Trip = {
   remote?: boolean;
   /** Stars, 0–5; leave out to show no stars (e.g. Marina Walk shops). */
   rating?: number;
+  /** Place and opening hours under the title (optional, e.g. the Shop page; "\n" starts a new line). */
+  location?: string;
+  hours?: string;
   href: string;
 };
 
@@ -55,6 +58,13 @@ export function TripCard({ trip, labels }: { trip: Trip; labels: TripLabels }) {
       </div>
       <div className="flex flex-1 flex-col px-6 pb-6 pt-4">
         <h3 className="text-2xl font-bold">{trip.title}</h3>
+        {trip.location && (
+          <p className="mt-1 flex items-center gap-1.5 text-gold">
+            <PinIcon className="h-3.5 w-auto shrink-0" />
+            {trip.location}
+          </p>
+        )}
+        {trip.hours && <p className="mt-1 whitespace-pre-line text-sm text-white/90">{trip.hours}</p>}
         {trip.rating !== undefined && (
           <div
             role="img"

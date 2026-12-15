@@ -22,6 +22,7 @@ export const mainPages = [
 export const extraPages = [
   { key: "dine", path: "/dine" },
   { key: "stay", path: "/stay" },
+  { key: "shop", path: "/shop" },
 ] as const;
 
 export type MainPageKey = (typeof mainPages)[number]["key"] | (typeof extraPages)[number]["key"];

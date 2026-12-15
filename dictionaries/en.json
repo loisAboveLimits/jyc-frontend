@@ -16,7 +16,8 @@
     "leasing": "Leasing",
     "contact": "Contact Us",
     "dine": "Dine",
-    "stay": "Stay"
+    "stay": "Stay",
+    "shop": "Shop"
   },
   "header": {
     "openingHours": "Opening Hours",
@@ -901,6 +902,64 @@
       "text": "Contact our team to make a reservation, inquire about event space, or learn more about the hotel.",
       "subject": "The Jeddah EDITION enquiry",
       "imageAlt": "Hotel pool terrace with sun loungers and bougainvillea"
+    }
+  },
+  "shop": {
+    "hero": {
+      "title": "Shop",
+      "text": "Enjoy a distinctive shopping experience featuring a diverse selection of carefully curated brands."
+    },
+    "featured": [
+      {
+        "name": "The Jeddah EDITION",
+        "location": "Jeddah, Saudi Arabia",
+        "hours": "Sunday to Saturday from 9 am to 6 pm",
+        "text": "EDITION Hotels’ expansion into Saudi Arabia marks its 20th destination, and this property stands as its third in the Middle East.",
+        "imageAlt": "Helm of a luxury motor yacht"
+      },
+      {
+        "name": "Hill Robinson",
+        "location": "Jeddah, Saudi Arabia",
+        "hours": "Sunday to Saturday from 9 am to 6 pm",
+        "text": "Discover the world of Azimut Yachts, where Italian design, innovation, and luxury come together on the water.",
+        "imageAlt": "Hill Robinson showroom lounge"
+      }
+    ],
+    "shops": {
+      "title": "Our Shops",
+      "text": "Enjoy a distinctive shopping experience featuring a diverse selection of carefully curated brands",
+      "items": [
+        {
+          "title": "95 Celsius",
+          "location": "Jeddah, Saudi Arabia",
+          "hours": "Sunday to Saturday from 9 am to 6 pm",
+          "text": "Join us in navigating the extraordinary Red Sea!"
+        },
+        {
+          "title": "Jeddah Yacht Club",
+          "location": "Jeddah, Saudi Arabia",
+          "hours": "Sunday to Saturday from 9 am to 6 pm",
+          "text": "Step into our iconic clubhouse and explore the unique amenities."
+        },
+        {
+          "title": "Fire Boat",
+          "location": "Jeddah, Saudi Arabia",
+          "hours": "Sunday to Saturday from 9 am to 6 pm",
+          "text": "Experience the thrill of a high-powered ride: speed, water, and excitement all in one."
+        },
+        {
+          "title": "Riva",
+          "location": "Jeddah, Saudi Arabia",
+          "hours": "Sunday to Saturday from 9 am to 6 pm",
+          "text": "Join us in navigating the extraordinary Red Sea!"
+        }
+      ]
+    },
+    "contact": {
+      "title": "Contact Us",
+      "text": "Learn more about the Boardwalk or make a restaurant reservation by reaching out to us.",
+      "subject": "Shop enquiry",
+      "imageAlt": "Pool terrace with sun loungers and bougainvillea"
     }
   },
   "blogs": {
