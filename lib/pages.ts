@@ -15,7 +15,16 @@ export const mainPages = [
   { key: "contact", path: "/contact" },
 ] as const;
 
-export type MainPageKey = (typeof mainPages)[number]["key"];
+/**
+ * Pages that have a title, URL and banner like the main pages but are not in
+ * the built-in menu (link to them from Drupal's menu or other pages).
+ */
+export const extraPages = [
+  { key: "dine", path: "/dine" },
+  { key: "stay", path: "/stay" },
+] as const;
+
+export type MainPageKey = (typeof mainPages)[number]["key"] | (typeof extraPages)[number]["key"];
 
 export const getMainPage = (key: MainPageKey) =>
-  mainPages.find((page) => page.key === key)!;
+  [...mainPages, ...extraPages].find((page) => page.key === key)!;

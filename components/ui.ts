@@ -16,6 +16,9 @@ const pill =
 
 export const button = {
   gold: `${pill} bg-gold text-white hover:bg-teal`,
+  teal: `${pill} bg-teal text-white hover:bg-gold`,
+  /** Frosted see-through glass that turns teal on hover ("Make a Reservation"). */
+  frost: `${pill} border border-white/25 bg-white/10 text-white backdrop-blur-md hover:border-teal hover:bg-teal`,
   glass: `${pill} bg-white/20 text-white backdrop-blur-sm hover:bg-gold`,
   light: `${pill} bg-white/50 text-navy hover:bg-white`,
   outline: `${pill} border border-white text-white hover:bg-white hover:text-navy`,

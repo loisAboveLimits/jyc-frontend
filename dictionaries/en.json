@@ -14,7 +14,9 @@
     "marinaWalk": "Marina Walk",
     "blogs": "Blogs",
     "leasing": "Leasing",
-    "contact": "Contact Us"
+    "contact": "Contact Us",
+    "dine": "Dine",
+    "stay": "Stay"
   },
   "header": {
     "openingHours": "Opening Hours",
@@ -812,6 +814,93 @@
           "text": "Join us in navigating the extraordinary Red Sea!"
         }
       ]
+    }
+  },
+  "dine": {
+    "hero": {
+      "title": "Dine",
+      "text": "Savor distinctive dining experiences with breathtaking sea views",
+      "intro": "Exceptional restaurants and cafés by the water"
+    },
+    "restaurants": {
+      "title": "Our Restaurants",
+      "text": "Discover a world of flavors at our exceptional restaurants and cafés. From gourmet international cuisine to authentic local delights, every taste takes you on a delicious journey."
+    },
+    "cafes": {
+      "title": "Our Cafés",
+      "text": "Relax over specialty coffee, fresh pastries and refreshing drinks with a view of the marina.",
+      "hours": "Opening hours",
+      "empty": "Our cafés will be listed here soon."
+    },
+    "quote": "“Jeddah Yacht Club is Fast Becoming a Dining Destination”"
+  },
+  "stay": {
+    "hero": {
+      "title": "Stay",
+      "text": "Experience refined luxury at The Jeddah EDITION, moments from the marina and the Red Sea",
+      "intro": "Your home on the Red Sea"
+    },
+    "intro": {
+      "book": "Book a room",
+      "blocks": [
+        {
+          "title": "The Jeddah EDITION",
+          "text": "EDITION Hotels’ expansion into Saudi Arabia marks its 20th destination, and this property stands as its third in the Middle East.",
+          "imageAlt": "Restaurant booth with round table and velvet seating"
+        },
+        {
+          "title": "Where the city meets the sea",
+          "text": "Situated along the Jeddah Corniche, adjacent to the Yacht Club & Marina and the F1 racetrack, the hotel offers convenient access to Jeddah’s City Center and the Red Sea Mall.",
+          "imageAlt": "Plant and table in a calm, light-filled corner"
+        },
+        {
+          "title": "Stay with us",
+          "text": "Boasting 63 rooms, including 11 suites, the new hotel showcases a signature restaurant, lobby lounge, intimate bar, rooftop, and pool.",
+          "imageAlt": "Table laid for lunch with rattan chairs"
+        }
+      ]
+    },
+    "culinary": {
+      "title": "Embark on a culinary journey",
+      "text": "Guests are invited to explore a curated culinary journey across the hotel – all meticulously crafted by world-renowned Chef Vongerichten.",
+      "category": "The Jeddah EDITION",
+      "items": [
+        {
+          "name": "The Roof",
+          "location": "Jeddah, Saudi Arabia",
+          "text": "Offers a sophisticated retreat with private cabanas and sweeping views of the Red Sea."
+        },
+        {
+          "name": "The Den",
+          "location": "Jeddah, Saudi Arabia",
+          "text": "A setting for cigar aficionados, offering a menu that complements its refined atmosphere."
+        },
+        {
+          "name": "The Lobby Bar",
+          "location": "Jeddah, Saudi Arabia",
+          "text": "The Lobby Bar offers a selection of international favorites, artisan pastries, and premium coffees in an elegant setting."
+        },
+        {
+          "name": "Maritime",
+          "location": "Jeddah, Saudi Arabia",
+          "text": "Maritime offers a distinctive culinary experience crafted by Chef Vongerichten, combining exceptional flavors with a captivating atmosphere."
+        }
+      ]
+    },
+    "event": {
+      "title": "Host an event",
+      "text": "Host an unforgettable event of any size. From intimate gatherings to the grandeur of the Royal Penthouse, our versatile spaces offer panoramic views of the Marina, Red Sea, and F1 racetrack.",
+      "cta": "Explore Now"
+    },
+    "explore": {
+      "title": "Explore the best of Jeddah",
+      "text": "Our concierge service is dedicated to helping you experience the very best of Jeddah. From private tours of iconic landmarks like Al Rahma Mosque to personalized luxury shopping experiences, our team is here to curate your perfect itinerary."
+    },
+    "contact": {
+      "title": "Contact The Jeddah EDITION",
+      "text": "Contact our team to make a reservation, inquire about event space, or learn more about the hotel.",
+      "subject": "The Jeddah EDITION enquiry",
+      "imageAlt": "Hotel pool terrace with sun loungers and bougainvillea"
     }
   },
   "blogs": {

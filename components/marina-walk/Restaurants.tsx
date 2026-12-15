@@ -29,7 +29,7 @@ export type RestaurantLabels = {
   viewAll: string;
 };
 
-/** How many restaurants show before "View All". */
+/** How many restaurants show before "View All" (Marina Walk; the Dine page shows 9). */
 const FIRST_ROWS = 6;
 
 /** One restaurant: photo with the name, hours and text over it, and a reservation button. */
@@ -67,7 +67,7 @@ function RestaurantCard({ restaurant, labels }: { restaurant: Restaurant; labels
           <Link
             href={restaurant.href}
             {...(/^https?:\/\//.test(restaurant.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className={`${button.glass} gap-5 bg-white/15 text-[15px] hover:bg-teal group-hover:bg-teal`}
+            className={`${button.frost} gap-5 text-[15px] group-hover:border-teal group-hover:bg-teal`}
           >
             {labels.reserve}
             <span className="sr-only">: {restaurant.name}</span>
@@ -80,14 +80,28 @@ function RestaurantCard({ restaurant, labels }: { restaurant: Restaurant; labels
 }
 
 /**
- * "Our Restaurants": cards in a grid, the first six shown until "View All".
- * The ones "View All" adds fade in one after another, below the first six;
- * the button then goes away (there is no "Show Less").
+ * "Our Restaurants": cards in a grid, the first `initialCount` shown until
+ * "View All". The ones "View All" adds fade in one after another, below the
+ * first ones; the button then goes away (there is no "Show Less").
+ * Used on Marina Walk (6 first, glass button) and Dine (9 first, teal button).
  */
-export default function Restaurants({ restaurants, labels }: { restaurants: Restaurant[]; labels: RestaurantLabels }) {
+export default function Restaurants({
+  restaurants,
+  labels,
+  initialCount = FIRST_ROWS,
+  text,
+  viewAllVariant = "glass",
+}: {
+  restaurants: Restaurant[];
+  labels: RestaurantLabels;
+  initialCount?: number;
+  /** Optional paragraph under the title. */
+  text?: string;
+  viewAllVariant?: "glass" | "teal";
+}) {
   const [showAll, setShowAll] = useState(false);
-  const visible = showAll ? restaurants : restaurants.slice(0, FIRST_ROWS);
-  const hasMore = restaurants.length > FIRST_ROWS;
+  const visible = showAll ? restaurants : restaurants.slice(0, initialCount);
+  const hasMore = restaurants.length > initialCount;
 
   return (
     <section className="py-14 lg:py-20">
@@ -96,13 +110,14 @@ export default function Restaurants({ restaurants, labels }: { restaurants: Rest
       </style>
       <div className={container}>
         <h2 className="text-3xl font-bold text-teal sm:text-[40px]">{labels.title}</h2>
+        {text && <p className="mt-8 max-w-4xl text-lg leading-[1.7]">{text}</p>}
 
         <ul id="restaurant-list" className="mt-10 grid gap-8 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-16 xl:gap-x-[100px] xl:gap-y-20">
           {visible.map((restaurant, index) => (
             <li
               key={`${restaurant.name}-${index}`}
-              className={index >= FIRST_ROWS ? "motion-safe:animate-[outlet-fade-in_700ms_ease-out_both]" : undefined}
-              style={index >= FIRST_ROWS ? { animationDelay: `${(index - FIRST_ROWS) * 90}ms` } : undefined}
+              className={index >= initialCount ? "motion-safe:animate-[outlet-fade-in_700ms_ease-out_both]" : undefined}
+              style={index >= initialCount ? { animationDelay: `${(index - initialCount) * 90}ms` } : undefined}
             >
               <RestaurantCard restaurant={restaurant} labels={labels} />
             </li>
@@ -116,7 +131,11 @@ export default function Restaurants({ restaurants, labels }: { restaurants: Rest
               aria-expanded={false}
               aria-controls="restaurant-list"
               onClick={() => setShowAll(true)}
-              className={`${button.glass} min-w-64 bg-white/15 font-display text-lg font-normal`}
+              className={
+                viewAllVariant === "teal"
+                  ? `${button.teal} min-w-64 font-display text-lg font-normal`
+                  : `${button.glass} min-w-64 bg-white/15 font-display text-lg font-normal`
+              }
             >
               {labels.viewAll}
             </button>

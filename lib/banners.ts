@@ -16,6 +16,8 @@ export const PAGE_NODE_IDS: Record<MainPageKey, number | null> = {
   marina: 9,
   academy: 10,
   marinaWalk: 142,
+  dine: null,
+  stay: null,
   blogs: 11,
   leasing: 12,
   contact: 13,

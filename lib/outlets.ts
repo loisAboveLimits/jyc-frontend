@@ -78,6 +78,8 @@ export type DrupalOutlet = {
   image: { url: string; alt: string } | null;
   /** field_booking_link ("" when not set). */
   booking: string;
+  /** Name of its Outlets term in this language, e.g. "The Jeddah EDITION". */
+  category: string;
 };
 
 type JsonApiText = { value?: string; summary?: string; processed?: string } | string | null | undefined;
@@ -93,12 +95,15 @@ type JsonApiOutletList = {
       field_content?: JsonApiText;
       field_booking_link?: string | null;
     };
-    relationships?: { field_main_image?: { data?: { id?: string } | null } };
+    relationships?: {
+      field_main_image?: { data?: { id?: string } | null };
+      field_type?: { data?: { id?: string } | null };
+    };
   }[];
   included?: {
     type: string;
     id: string;
-    attributes?: { uri?: { url?: string } };
+    attributes?: { uri?: { url?: string }; name?: string };
     relationships?: { field_media_image?: { data?: { id?: string; meta?: { alt?: string } } | null } };
   }[];
 };
@@ -132,10 +137,11 @@ export async function getOutlets(term: string, lang: string): Promise<DrupalOutl
       const query = new URLSearchParams({
         "filter[field_type.name]": term,
         "fields[node--outlets]":
-          "drupal_internal__nid,title,field_location,field_weekdays_timing,field_weekends_timing,field_content,field_main_image,field_booking_link",
+          "drupal_internal__nid,title,field_location,field_weekdays_timing,field_weekends_timing,field_content,field_main_image,field_booking_link,field_type",
         "fields[media--image]": "field_media_image",
         "fields[file--file]": "uri",
-        include: "field_main_image.field_media_image",
+        "fields[taxonomy_term--outlets]": "name",
+        include: "field_main_image.field_media_image,field_type",
         sort: "drupal_internal__nid",
         "page[limit]": String(PAGE_SIZE),
         "page[offset]": String(page * PAGE_SIZE),
@@ -161,6 +167,7 @@ export async function getOutlets(term: string, lang: string): Promise<DrupalOutl
           text: shortText(a.field_content),
           image: imageOf(item.relationships?.field_main_image?.data?.id),
           booking: (a.field_booking_link ?? "").trim(),
+          category: byId.get(item.relationships?.field_type?.data?.id ?? "")?.attributes?.name?.trim() || term,
         });
       }
       if (items.length < PAGE_SIZE) break;
