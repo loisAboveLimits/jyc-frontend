@@ -61,7 +61,7 @@ export default function Gallery({ lang, dict }: { lang: Locale; dict: Dictionary
         <div className="mt-12 grid overflow-hidden rounded-[28px] sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.52fr]">
           <Photo src="gallery-yacht-club" alt={t.yachtClub.imageAlt} />
           <Tile tone="navy" text={t.yachtClub.text} title={t.yachtClub.title}>
-            <Link href={localizedHref(lang, "/yacht-club")} className={`${button.light} ${small} bg-white/40 text-white`}>
+            <Link href={localizedHref(lang, "/yacht-club")} className={`${button.light} ${small} bg-white/40 text-white hover:text-black`}>
               {t.yachtClub.button}
             </Link>
           </Tile>
@@ -82,7 +82,7 @@ export default function Gallery({ lang, dict }: { lang: Locale; dict: Dictionary
           </Tile>
           <Photo src="gallery-hotel" alt={t.hotel.imageAlt} />
           <Tile tone="navy" text={t.academy.text} title={t.academy.title}>
-            <Link href={localizedHref(lang, "/academy")} className={`${button.light} ${small} bg-white/40 text-white`}>
+            <Link href={localizedHref(lang, "/academy")} className={`${button.light} ${small} bg-white/40 text-white hover:text-black`}>
               {t.academy.button}
             </Link>
           </Tile>
