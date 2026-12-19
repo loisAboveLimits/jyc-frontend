@@ -82,7 +82,7 @@ export function TripCard({ trip, labels }: { trip: Trip; labels: TripLabels }) {
         <p className="mb-6 mt-2 leading-snug text-white/90">{trip.text}</p>
         <Link
           href={trip.href}
-          className={`${button.glass} ms-auto mt-auto text-sm group-hover:border group-hover:border-white`}
+          className={`${button.glass} ms-auto mt-auto text-sm`}
         >
           {labels.learnMore}
           <span className="sr-only">: {trip.title}</span>
