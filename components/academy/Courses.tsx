@@ -19,7 +19,7 @@ type Course = {
 };
 
 /**
- * "Find a course": a card per course; the second one is highlighted in teal.
+ * "Find a course": a card per course; a card turns teal while hovered.
  * The courses come from the Drupal "Courses" content type (oldest first:
  * title, field_content, field_main_image, field_booking_link). Without
  * courses in Drupal (or when Drupal can't be reached) the built-in ones
@@ -56,14 +56,13 @@ export default async function Courses({ lang, dict }: { lang: Locale; dict: Dict
 
         <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-16">
           {courses.map((course, index) => {
-            const highlight = index === 1;
             const external = /^https?:\/\//i.test(course.href);
             return (
               <li
                 key={`${course.title}-${index}`}
-                className={`group @container flex flex-col rounded-[14px] px-5 pt-5 shadow-xl shadow-black/25 ${
-                  highlight ? "bg-teal" : "bg-linear-to-b from-[#173a54] to-[#122f47]"
-                }`}
+                // Navy card that fades to teal while hovered (the teal card in the design is the hover state).
+                // The navy gradient sits on a layer behind the content and fades out, since gradients can't animate.
+                className="group @container relative isolate flex flex-col rounded-[14px] bg-teal px-5 pt-5 shadow-xl shadow-black/25 before:absolute before:inset-0 before:-z-10 before:rounded-[14px] before:bg-linear-to-b before:from-[#173a54] before:to-[#122f47] before:transition-opacity before:duration-500 before:ease-out hover:before:opacity-0 motion-reduce:before:transition-none"
               >
                 {/* Title and button side by side on wide cards, stacked on narrow ones */}
                 <div className="flex flex-col items-start gap-3 ps-1 @[21rem]:flex-row @[21rem]:items-center @[21rem]:justify-between">
@@ -72,7 +71,7 @@ export default async function Courses({ lang, dict }: { lang: Locale; dict: Dict
                     href={course.href}
                     {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     aria-label={`${t.button}: ${course.title}`}
-                    className={`${highlight ? button.outline : button.glass} min-h-10 shrink-0 px-6 text-[15px]`}
+                    className={`${button.cardGlass} min-h-10 shrink-0 px-6 text-[15px]`}
                   >
                     {t.button}
                   </a>

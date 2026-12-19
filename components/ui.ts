@@ -17,6 +17,11 @@ const pill =
 export const button = {
   gold: `${pill} bg-gold text-white hover:bg-teal`,
   teal: `${pill} bg-teal text-white hover:bg-gold`,
+  /**
+   * Glass button inside a card with `group`: turns into a white-outlined,
+   * see-through button while the card is hovered, and white when it is hovered itself.
+   */
+  cardGlass: `${pill} border border-transparent bg-white/20 duration-500 ease-out text-white backdrop-blur-sm group-hover:border-white group-hover:bg-transparent hover:bg-white! hover:text-navy!`,
   /** Frosted see-through glass that turns teal on hover ("Make a Reservation"). */
   frost: `${pill} border border-white/25 bg-white/10 text-white backdrop-blur-md hover:border-teal hover:bg-teal`,
   glass: `${pill} bg-white/20 text-white backdrop-blur-sm hover:bg-gold`,
