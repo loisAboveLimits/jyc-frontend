@@ -13,7 +13,7 @@ type CardKey = keyof Dictionary["experiences"];
  */
 const cards: { key: CardKey; href: string; external?: boolean; Icon: typeof YachtIcon }[] = [
   { key: "yachtClub", href: "/yacht-club", Icon: YachtIcon },
-  { key: "hotel", href: "https://www.editionhotels.com/jeddah/", external: true, Icon: HotelIcon },
+  { key: "hotel", href: "/stay", Icon: HotelIcon },
   { key: "academy", href: "/academy", Icon: CourseIcon },
   { key: "marina", href: "/marina", Icon: MarinaIcon },
 ];

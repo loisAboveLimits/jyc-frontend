@@ -21,9 +21,9 @@ export default function PortStrip({ dict }: { dict: Dictionary }) {
 
       <div className={`${container} py-10 sm:py-12`}>
         <h2 className="text-3xl font-bold leading-tight sm:text-[42px]">{t.title}</h2>
-        <ul className="mt-5 max-w-xl list-disc space-y-1 ps-6 marker:text-white/70 sm:text-[17px]">
+        <ul className="mt-5 max-w-5xl list-disc space-y-1 ps-6 marker:text-white/70 sm:columns-2 sm:gap-x-12 sm:text-[17px]">
           {t.items.map((item) => (
-            <li key={item}>{item}</li>
+            <li key={item} className="break-inside-avoid">{item}</li>
           ))}
         </ul>
       </div>

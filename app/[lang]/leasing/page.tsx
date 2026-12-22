@@ -18,7 +18,7 @@ export const generateMetadata = ({ params }: Props): Promise<Metadata> =>
 
 /** The leasing team's own email and phone (from the design). */
 const LEASING_EMAIL = "DestinationsLeasing@sela.sa";
-const LEASING_PHONE = "+966 92 00 1634";
+const LEASING_PHONE = "+966 92 001 6134";
 
 export default async function LeasingPage({ params }: Props) {
   const { lang } = await params;

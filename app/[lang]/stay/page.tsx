@@ -24,8 +24,12 @@ export const generateMetadata = ({ params }: Props): Promise<Metadata> => mainPa
 /** Outlets term in Drupal whose outlets fill "Embark on a culinary journey". */
 const VENUE_TERM = "The Jeddah EDITION";
 
-/** "Book a room" and "Explore Now" go to the contact form at the bottom of the page. */
+/** "Contact Us" (Host an event) goes to the contact form at the bottom of the page. */
 const CONTACT_ID = "stay-contact";
+
+/** "Book a room": the hotel's booking page on Marriott (as on the live site). */
+const BOOK_ROOM_URL =
+  "https://www.marriott.com/en-us/hotels/jedeb-the-jeddah-edition/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0%20vhf";
 
 const INTRO_IMAGES = ["/images/stay/edition-1.jpg", "/images/stay/edition-2.jpg", "/images/stay/edition-3.jpg"];
 
@@ -95,7 +99,7 @@ export default async function StayPage({ params }: Props) {
         }
       />
 
-      <StayIntro blocks={blocks} book={t.intro.book} href={`#${CONTACT_ID}`} />
+      <StayIntro blocks={blocks} book={t.intro.book} href={BOOK_ROOM_URL} />
 
       {/* The Swiper slider only runs in the browser, so it must stay inside Suspense. */}
       <Suspense fallback={<CulinaryFallback {...culinary} />}>

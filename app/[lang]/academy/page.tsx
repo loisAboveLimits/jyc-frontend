@@ -29,21 +29,22 @@ export const generateMetadata = ({ params }: Props): Promise<Metadata> =>
  * academy.gallery.imageAlts. `width`/`height` are the files' pixel sizes.
  */
 const galleryPhotos = [
-  { src: "/images/academy/gallery-1.jpg", width: 214, height: 215 },
-  { src: "/images/academy/gallery-2.jpg", width: 215, height: 215 },
-  { src: "/images/academy/gallery-3.jpg", width: 214, height: 215 },
-  { src: "/images/academy/gallery-4.jpg", width: 215, height: 215 },
-  { src: "/images/academy/gallery-5.jpg", width: 214, height: 215 },
-  { src: "/images/academy/gallery-6.jpg", width: 214, height: 214 },
-  { src: "/images/academy/gallery-7.jpg", width: 215, height: 214 },
-  { src: "/images/academy/gallery-8.jpg", width: 214, height: 214 },
-  { src: "/images/academy/gallery-9.jpg", width: 215, height: 214 },
+  { src: "/images/academy/gallery-1.jpg", width: 900, height: 600 },
+  { src: "/images/academy/gallery-2.jpg", width: 386, height: 258 },
+  { src: "/images/academy/gallery-3.jpg", width: 388, height: 260 },
+  { src: "/images/academy/gallery-4.jpg", width: 388, height: 259 },
+  { src: "/images/academy/gallery-5.jpg", width: 389, height: 259 },
+  { src: "/images/academy/gallery-6.jpg", width: 389, height: 260 },
+  { src: "/images/academy/gallery-7.jpg", width: 389, height: 260 },
+  { src: "/images/academy/gallery-8.jpg", width: 386, height: 258 },
+  { src: "/images/academy/gallery-9.jpg", width: 386, height: 258 },
+  { src: "/images/academy/gallery-10.jpg", width: 900, height: 600 },
 ];
 
 /** Which photos each ticker row shows (row 1 runs left, row 2 runs right). */
 const galleryRows = [
   [0, 1, 2, 3, 4],
-  [5, 6, 7, 8],
+  [5, 6, 7, 8, 9],
 ];
 
 export default async function AcademyPage({ params }: Props) {

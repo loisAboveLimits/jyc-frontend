@@ -56,9 +56,16 @@ function RestaurantCard({ restaurant, labels }: { restaurant: Restaurant; labels
           {restaurant.location}
         </p>
         <p className="mt-1 text-sm text-white/85">
-          <b className="font-bold text-white">{labels.weekdays}</b> {restaurant.weekdays}
-          <br />
-          <b className="font-bold text-white">{labels.weekend}</b> {restaurant.weekend}
+          {/* One line, without labels, when there are no separate weekend hours ("Everyday …", "24 Hours") */}
+          {restaurant.weekend ? (
+            <>
+              <b className="font-bold text-white">{labels.weekdays}</b> {restaurant.weekdays}
+              <br />
+              <b className="font-bold text-white">{labels.weekend}</b> {restaurant.weekend}
+            </>
+          ) : (
+            restaurant.weekdays
+          )}
         </p>
         <p className="mt-1 text-sm text-white/85">{restaurant.text}</p>
 

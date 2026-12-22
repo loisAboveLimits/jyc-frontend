@@ -36,7 +36,7 @@ export default function About({ lang, dict }: { lang: Locale; dict: Dictionary }
               <LinkIcon className="size-4" />
             </Link>
             {/* TODO: point this at the real brochure file when it is available. */}
-            <Link href={localizedHref(lang, "/contact")} className={`${button.glass} font-normal`}>
+            <Link href="/files/JYC-Membership-Brochure.pdf" target="_blank" rel="noopener noreferrer" className={`${button.glass} font-normal`}>
               {t.brochure}
               <DownloadIcon className="size-4" />
             </Link>

@@ -3,10 +3,12 @@ import { button, container } from "@/components/ui";
 import type { Dictionary } from "@/lib/dictionaries";
 import { localizedHref, type Locale } from "@/lib/i18n";
 
-/** "Start Your Journey With The Academy": three cards linking to the Academy. */
+/**
+ * "For locals, tourists & watersports enthusiasts": three cards, each with its
+ * own button (about.academy.cards[].button / .href; default "Learn More" to the Academy).
+ */
 export default function AcademyCards({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const t = dict.about.academy;
-  const href = localizedHref(lang, "/academy");
 
   return (
     <section className="relative isolate overflow-x-clip pt-20 lg:pt-28">
@@ -17,7 +19,7 @@ export default function AcademyCards({ lang, dict }: { lang: Locale; dict: Dicti
         <h2 className="text-3xl font-bold text-gold sm:text-[40px]">{t.title}</h2>
 
         <ul className="mt-12 grid gap-6 md:grid-cols-3 lg:gap-7">
-          {t.cards.map((card) => (
+          {(t.cards as { title: string; text: string; button?: string; href?: string }[]).map((card) => (
             <li
               key={card.title}
               className="group flex flex-col rounded-[22px] border border-teal/70 bg-linear-to-b from-teal/35 to-navy-soft/60 p-6 shadow-xl shadow-black/25 transition-colors hover:bg-teal sm:p-7"
@@ -25,10 +27,10 @@ export default function AcademyCards({ lang, dict }: { lang: Locale; dict: Dicti
               <h3 className="max-w-60 text-2xl font-semibold leading-tight">{card.title}</h3>
               <p className="mb-8 mt-5 text-lg leading-snug text-white/90">{card.text}</p>
               <Link
-                href={href}
-                className={`${button.glass} mt-auto w-full bg-white/15 text-[15px] font-bold group-hover:bg-white/25 group-hover:outline group-hover:outline-1 group-hover:outline-white`}
+                href={localizedHref(lang, card.href ?? "/academy")}
+                className={`${button.glass} mt-auto w-full bg-white/15 text-[15px] font-bold group-hover:bg-white/25`}
               >
-                {dict.common.learnMore}
+                {card.button ?? dict.common.learnMore}
                 <span className="sr-only">: {card.title}</span>
               </Link>
             </li>

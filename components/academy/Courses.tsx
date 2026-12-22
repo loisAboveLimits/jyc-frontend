@@ -6,7 +6,7 @@ import type { Dictionary } from "@/lib/dictionaries";
 import type { Locale } from "@/lib/i18n";
 
 // Built-in photos, in the same order as academy.courses.items in the dictionaries.
-const photos = ["youth", "adult", "powerboats", "shore-based", "lifeguard", "corporate"];
+const photos = ["youth", "adult", "powerboats", "birthday", "lifeguard", "corporate"];
 
 type Course = {
   title: string;

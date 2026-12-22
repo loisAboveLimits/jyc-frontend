@@ -32,9 +32,9 @@ export const generateMetadata = ({ params }: Props): Promise<Metadata> =>
 // Photo and star rating for each trip, in the same order as home.trips.items
 // in the dictionaries. Only used when Drupal has no trips (see <DrupalTrips>).
 const tripDetails = [
-  { image: "/images/home/trip-riva.jpg", rating: 4 },
-  { image: "/images/home/trip-yacht-club.jpg", rating: 3 },
-  { image: "/images/home/trip-fire-boat.jpg", rating: 5 },
+  { image: "/images/home/trip-rivamare.jpg", rating: 5, href: "#" },
+  { image: "/images/home/trip-my-jyc.jpg", rating: 5, href: "/yacht-club" },
+  { image: "/images/home/trip-academy.jpg", rating: 5, href: "/academy" },
 ];
 
 export default async function Home({ params }: Props) {
@@ -50,7 +50,7 @@ export default async function Home({ params }: Props) {
     trips: trips.items.map((item, index) => ({
       ...item,
       ...tripDetails[index],
-      href: localizedHref(lang, "/yacht-club"),
+      href: tripDetails[index].href.startsWith("/") ? localizedHref(lang, tripDetails[index].href) : tripDetails[index].href,
     })),
     labels: {
       previous: dict.common.previous,
