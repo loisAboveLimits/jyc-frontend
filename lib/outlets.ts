@@ -78,7 +78,7 @@ export type DrupalOutlet = {
   image: { url: string; alt: string } | null;
   /** field_booking_link ("" when not set). */
   booking: string;
-  /** Name of its Outlets term in this language, e.g. "The Jeddah EDITION". */
+  /** Name of its Outlets term in this language, e.g. "Jeddah EDITION". */
   category: string;
 };
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import ContactPanel from "@/components/ContactPanel";
+import DrupalContactPanel from "@/components/DrupalContactPanel";
 import DrupalHero from "@/components/DrupalHero";
 import { mainPageMetadata, type LangParams } from "@/components/MainPage";
 import PageHero from "@/components/PageHero";
@@ -11,7 +11,7 @@ import { ExploreJeddah, HostEvent } from "@/components/stay/StayBands";
 import StayIntro, { type StayBlock } from "@/components/stay/StayIntro";
 import { PAGE_NODE_IDS } from "@/lib/banners";
 import { getDictionary } from "@/lib/dictionaries";
-import { isLocale } from "@/lib/i18n";
+import { isLocale, type Locale } from "@/lib/i18n";
 import { getOutlets } from "@/lib/outlets";
 
 type Props = { params: LangParams };
@@ -22,7 +22,9 @@ export const instant = false;
 export const generateMetadata = ({ params }: Props): Promise<Metadata> => mainPageMetadata(params, "stay");
 
 /** Outlets term in Drupal whose outlets fill "Embark on a culinary journey". */
-const VENUE_TERM = "The Jeddah EDITION";
+const VENUE_TERM = "Jeddah EDITION";
+/** The term's name before the Dec 2026 rename, still tried while a server has the old name. */
+const OLD_VENUE_TERM = "The Jeddah EDITION";
 
 /** "Contact Us" (Host an event) goes to the contact form at the bottom of the page. */
 const CONTACT_ID = "stay-contact";
@@ -30,6 +32,9 @@ const CONTACT_ID = "stay-contact";
 /** "Book a room": the hotel's booking page on Marriott (as on the live site). */
 const BOOK_ROOM_URL =
   "https://www.marriott.com/en-us/hotels/jedeb-the-jeddah-edition/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0%20vhf";
+
+/** Phone shown in the "Contact Jeddah EDITION" card (the hotel's own number). */
+const HOTEL_PHONE = "0125140000";
 
 const INTRO_IMAGES = ["/images/stay/edition-1.jpg", "/images/stay/edition-2.jpg", "/images/stay/edition-3.jpg"];
 
@@ -41,11 +46,17 @@ const VENUE_IMAGES = [
   "/images/stay/maritime.jpg",
 ];
 
+/** The hotel's venues (Outlets under the "Jeddah EDITION" term, or its old name). */
+async function getVenues(lang: Locale) {
+  const venues = await getOutlets(VENUE_TERM, lang);
+  return venues?.length ? venues : getOutlets(OLD_VENUE_TERM, lang);
+}
+
 export default async function StayPage({ params }: Props) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
 
-  const [dict, drupalVenues] = await Promise.all([getDictionary(lang), getOutlets(VENUE_TERM, lang)]);
+  const [dict, drupalVenues] = await Promise.all([getDictionary(lang), getVenues(lang)]);
   const t = dict.stay;
 
   const blocks = t.intro.blocks.map((block, index) => ({ ...block, image: INTRO_IMAGES[index] })) as [
@@ -115,13 +126,17 @@ export default async function StayPage({ params }: Props) {
       />
       <ExploreJeddah title={t.explore.title} text={t.explore.text} image="/images/stay/explore.jpg" />
 
-      <ContactPanel
+      <DrupalContactPanel
+        section="stay"
         id={CONTACT_ID}
         title={t.contact.title}
         text={t.contact.text}
         labels={{ ...dict.common.contactForm, subject: t.contact.subject }}
         image="/images/stay/contact.jpg"
         imageAlt={t.contact.imageAlt}
+        phone={HOTEL_PHONE}
+        webform={{ id: "contact_stay", lang, messages: dict.common.formStatus }}
+        mailtoWithoutDrupal
       />
     </main>
   );

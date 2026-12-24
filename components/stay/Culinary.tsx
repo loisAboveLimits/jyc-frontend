@@ -9,7 +9,7 @@ import { CulinaryFrame, VenueCard, type CulinaryProps } from "@/components/stay/
 
 /**
  * "Embark on a culinary journey": a Swiper slider of the hotel's venues
- * (Outlets under "The Jeddah EDITION" term in Drupal).
+ * (Outlets under "Jeddah EDITION" term in Drupal).
  *
  * Swiper only runs in the browser, so on the page this must be wrapped in
  * <Suspense fallback={<CulinaryFallback … />}> (like the Trips slider).

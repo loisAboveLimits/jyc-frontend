@@ -10,12 +10,12 @@ import type { Dictionary } from "@/lib/dictionaries";
  * - large screens: the four-column collage from the design.
  */
 const tiles = [
-  { src: "/images/about/inside-harbour.jpg", width: 305, height: 519, className: "row-span-2 lg:col-start-1 lg:row-start-1" },
-  { src: "/images/about/inside-cove.jpg", width: 188, height: 230, className: "lg:col-start-2 lg:row-start-1" },
-  { src: "/images/about/inside-cruiser.jpg", width: 188, height: 290, className: "lg:col-start-2 lg:row-start-2" },
-  { src: "/images/about/inside-sailing-yacht.jpg", width: 386, height: 211, className: "col-span-2 lg:col-span-1 lg:col-start-3 lg:row-start-1" },
-  { src: "/images/about/inside-superyacht-night.jpg", width: 386, height: 309, className: "row-span-2 lg:row-span-1 lg:col-start-3 lg:row-start-2" },
-  { src: "/images/about/inside-aerial.jpg", width: 221, height: 519, className: "row-span-2 lg:col-start-4 lg:row-start-1" },
+  { src: "/images/about/inside-mast.jpg", width: 714, height: 1200, className: "row-span-2 lg:col-start-1 lg:row-start-1" },
+  { src: "/images/about/inside-deck.jpg", width: 800, height: 1200, className: "lg:col-start-2 lg:row-start-1" },
+  { src: "/images/about/inside-padel.jpg", width: 800, height: 1200, className: "lg:col-start-2 lg:row-start-2" },
+  { src: "/images/about/inside-marina-entrance.jpg", width: 1200, height: 675, className: "col-span-2 lg:col-span-1 lg:col-start-3 lg:row-start-1" },
+  { src: "/images/about/inside-terrace.jpg", width: 1200, height: 800, className: "row-span-2 lg:row-span-1 lg:col-start-3 lg:row-start-2" },
+  { src: "/images/about/inside-bow.jpg", width: 676, height: 1200, className: "row-span-2 lg:col-start-4 lg:row-start-1" },
 ];
 
 /** "Take a look inside": heading and the photo collage (photos open in a lightbox). */

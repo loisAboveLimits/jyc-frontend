@@ -10,7 +10,7 @@ type Photo = Extract<DrupalGalleryItem, { type: "image" }>;
 const MIN_PHOTOS_FOR_TWO_ROWS = 4;
 
 /**
- * "See The Academy In Action" with the photos of a Drupal "Galleries" node
+ * "See JYC Academy In Action" with the photos of a Drupal "Galleries" node
  * (field_gallery, in its order), by node id: the same endless photo rows as
  * <ActionTicker>, whose photos open in the lightbox. The photos are split
  * over two rows (first half on top); videos in the gallery are skipped.

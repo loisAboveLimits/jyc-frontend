@@ -9,8 +9,12 @@ import { isLocale } from "./i18n";
  * the visitor's browser never talks to Drupal directly.
  */
 
-/** Webforms the website may submit to. Add new ones here. */
-const ALLOWED_WEBFORMS = ["contact_jyc_marina", "contact_academy", "newsletter", "contact_page"];
+/**
+ * Webforms the website may submit to: the newsletter and every webform whose
+ * machine name starts with "contact_" (the contact sections pick theirs in
+ * Drupal, e.g. contact_stay). Drupal still checks each webform's own access.
+ */
+const isAllowedWebform = (id: string) => id === "newsletter" || /^contact_[a-z0-9_]+$/.test(id);
 
 /** Hidden "leave empty" field of <WebformForm>: bots fill it in, people don't. */
 const HONEYPOT_FIELD = "website";
@@ -25,7 +29,7 @@ export async function submitWebform(
   lang: string,
   data: Record<string, string>,
 ): Promise<WebformResult> {
-  if (!ALLOWED_WEBFORMS.includes(webformId)) return { ok: false, reason: "unavailable" };
+  if (!isAllowedWebform(webformId)) return { ok: false, reason: "unavailable" };
 
   // Bot filled in the hidden field: pretend it worked, save nothing.
   if (data[HONEYPOT_FIELD]) return { ok: true };

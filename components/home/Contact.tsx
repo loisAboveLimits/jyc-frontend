@@ -1,10 +1,11 @@
 import Image from "next/image";
 import { button, container } from "@/components/ui";
 import WebformForm, { WebformSubmit } from "@/components/WebformForm";
+import { getContactSection } from "@/lib/contactSections";
 import type { Dictionary } from "@/lib/dictionaries";
 import type { Locale } from "@/lib/i18n";
 
-/** Drupal webform that stores this form's messages. */
+/** Drupal webform that stores this form's messages (unless the Drupal post names another). */
 const WEBFORM_ID = "contact_jyc_marina";
 
 const field =
@@ -12,10 +13,15 @@ const field =
 
 /**
  * "Contact Jeddah Yacht Club & Marina": short form next to a photo.
- * The form is saved in the Drupal webform "contact_jyc_marina".
+ * Heading, text, photo and form come from the "Home – Contact" post in
+ * Drupal (Webform content type), with the built-in texts as fallback.
  */
-export default function Contact({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+export default async function Contact({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const t = dict.home.contact;
+  const drupal = await getContactSection("home", lang);
+  const title = drupal?.title || t.title;
+  const text = drupal?.text || t.text;
+  const image = drupal?.image ?? { url: "/images/home/contact-sails.jpg", alt: t.imageAlt };
 
   return (
     <section className="relative">
@@ -25,14 +31,14 @@ export default function Contact({ lang, dict }: { lang: Locale; dict: Dictionary
       <div className={`${container} relative grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16`}>
         <div className="rounded-3xl bg-navy-soft p-7 sm:p-10 lg:rounded-none lg:bg-transparent lg:px-0 lg:py-12">
           <h2 className="max-w-lg text-3xl font-bold leading-tight text-gold sm:text-[42px] sm:leading-[1.25]">
-            {t.title}
+            {title}
           </h2>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed sm:text-[23px] sm:leading-[1.6]">
-            {t.text}
+          <p className="mt-5 max-w-2xl whitespace-pre-line text-lg leading-relaxed sm:text-[23px] sm:leading-[1.6]">
+            {text}
           </p>
 
           <WebformForm
-            webformId={WEBFORM_ID}
+            webformId={drupal?.webform ?? WEBFORM_ID}
             lang={lang}
             messages={dict.common.formStatus}
             className="mt-10 max-w-md space-y-7"
@@ -64,10 +70,11 @@ export default function Contact({ lang, dict }: { lang: Locale; dict: Dictionary
 
         <div className="relative aspect-[596/402] overflow-hidden rounded-3xl shadow-2xl shadow-black/30">
           <Image
-            src="/images/home/contact-sails.jpg"
-            alt={t.imageAlt}
+            src={image.url}
+            alt={image.alt}
             fill
             sizes="(min-width: 1024px) 45vw, 100vw"
+            unoptimized={Boolean(drupal?.image)}
             className="object-cover"
           />
         </div>

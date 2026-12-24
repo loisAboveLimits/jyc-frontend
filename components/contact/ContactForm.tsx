@@ -1,5 +1,6 @@
 import { button, container } from "@/components/ui";
 import WebformForm, { WebformSubmit } from "@/components/WebformForm";
+import { getContactSection } from "@/lib/contactSections";
 import type { Dictionary } from "@/lib/dictionaries";
 import type { Locale } from "@/lib/i18n";
 
@@ -14,17 +15,19 @@ const field =
  * Saved in the Drupal webform "contact_page" (first name, last name and
  * email are required there; the message is optional).
  */
-export default function ContactForm({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+export default async function ContactForm({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const t = dict.contact.form;
+  // Heading, text and webform from the "Contact Us – Form" post in Drupal.
+  const drupal = await getContactSection("contactForm", lang);
 
   return (
     <section id="contact-form" className="scroll-mt-28 py-16 lg:py-24">
       <div className={container}>
-        <h2 className="text-3xl font-bold leading-tight text-teal sm:text-[40px]">{t.title}</h2>
-        <p className="mt-5 max-w-5xl leading-relaxed sm:text-[17px]">{t.text}</p>
+        <h2 className="text-3xl font-bold leading-tight text-teal sm:text-[40px]">{drupal?.title || t.title}</h2>
+        <p className="mt-5 max-w-5xl whitespace-pre-line leading-relaxed sm:text-[17px]">{drupal?.text || t.text}</p>
 
         <WebformForm
-          webformId={WEBFORM_ID}
+          webformId={drupal?.webform ?? WEBFORM_ID}
           lang={lang}
           messages={dict.common.formStatus}
           className="mt-10 grid gap-5 sm:grid-cols-[1.85fr_1fr] lg:mt-16"

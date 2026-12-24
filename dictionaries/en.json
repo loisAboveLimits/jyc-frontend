@@ -8,9 +8,9 @@
   "nav": {
     "home": "Home",
     "about": "About Us",
-    "yachtClub": "The Yacht Club",
-    "marina": "The Marina",
-    "academy": "The Academy",
+    "yachtClub": "Jeddah Yacht Club",
+    "marina": "JYC Marina",
+    "academy": "JYC Academy",
     "marinaWalk": "Marina Walk",
     "blogs": "Blogs",
     "leasing": "Leasing",
@@ -50,7 +50,7 @@
       "today": "Today",
       "openNow": "Open now",
       "closedNow": "Closed now",
-      "marinaNote": "The Marina is open 24/7 for berth holders and visiting yachts.",
+      "marinaNote": "JYC Marina is open 24/7 for berth holders and visiting yachts.",
       "directions": "Get Directions",
       "mapTitle": "Map showing the location of Jeddah Yacht Club & Marina"
     }
@@ -91,21 +91,21 @@
     "yachtClub": {
       "title": "Jeddah Yacht Club",
       "text": "A members-only clubhouse boasting luxury amenities and a diverse calendar of social events",
-      "button": "Join the Yacht Club"
+      "button": "Join Jeddah Yacht Club"
     },
     "hotel": {
-      "title": "The Jeddah EDITION Hotel",
+      "title": "Jeddah EDITION Hotel",
       "text": "A luxury lifestyle hotel on Jeddah Corniche, adjacent to the F1 track with stunning Red Sea views.",
       "button": "Stay at the Hotel"
     },
     "academy": {
       "title": "JYC Academy",
       "text": "The largest RYA-accredited training facility in the Kingdom, offering water-sports courses for all ages.",
-      "button": "Learn at the Academy"
+      "button": "Learn at JYC Academy"
     },
     "marina": {
       "title": "JYC Marina",
-      "text": "World-class berths for yachts up to 120 meters, surrounded by high-end dining and retail along the Boardwalk Berth at the Marina.",
+      "text": "World-class berths for yachts up to 120 meters, surrounded by high-end dining and retail along the Boardwalk Berth at JYC Marina.",
       "button": "Explore the Boardwalk"
     }
   },
@@ -115,21 +115,21 @@
       "slide": "Slide {current} of {total}",
       "slides": [
         {
-          "eyebrow": "Yacht Club & Boat Rental",
+          "eyebrow": "Jeddah Yacht Club & Charter",
           "title": "Jeddah Yacht Club & Marina",
           "subtitle": "Where Lifestyle Meets the Sea",
           "text": "Welcome to Jeddah Yacht Club & Marina, showcasing our unique amenities and high-end experiences",
           "imageAlt": ""
         },
         {
-          "eyebrow": "The Yacht Club",
+          "eyebrow": "Jeddah Yacht Club",
           "title": "An Iconic Clubhouse on the Red Sea",
           "subtitle": "Private lounges, dining & wellness",
           "text": "Step into the sail-shaped clubhouse on the Jeddah Waterfront, home to exceptional experiences for members and guests.",
           "imageAlt": "Jeddah Yacht Club's sail-shaped clubhouse and marina from above"
         },
         {
-          "eyebrow": "The Marina",
+          "eyebrow": "JYC Marina",
           "title": "Berth Where the Sun Sets",
           "subtitle": "95 berths for yachts up to 120 meters",
           "text": "Five-star docking facilities, 24/7 security and personalized services, making every arrival and departure effortless.",
@@ -148,7 +148,7 @@
       },
       {
         "title": "Stay",
-        "text": "Book your stay at The Jeddah EDITION and experience an unforgettable, luxurious visit."
+        "text": "Book your stay at Jeddah EDITION and experience an unforgettable, luxurious visit."
       }
     ],
     "about": {
@@ -165,8 +165,8 @@
       "text": "In the coastal heart of Saudi Arabia JEDDAH YACHT CLUB & MARINA is an exquisite urban and recreational destination offering unparalleled experiences that are seamlessly designed to the unique needs of each visitor",
       "imageAlts": [
         "Jeddah Yacht Club at sunset",
-        "The Jeddah EDITION by the marina",
-        "Young sailors in life jackets at the Academy",
+        "Jeddah EDITION by the marina",
+        "Young sailors in life jackets at JYC Academy",
         "Superyachts berthed at JYC Marina"
       ]
     },
@@ -196,27 +196,27 @@
         "title": "Jeddah Yacht Club",
         "text": "A members-only clubhouse boasting luxury amenities and a diverse calendar of social events",
         "button": "Become a Member",
-        "imageAlt": "The Yacht Club's sail-shaped building lit up at night"
+        "imageAlt": "Jeddah Yacht Club's sail-shaped building lit up at night"
       },
       "marina": {
         "title": "JYC Marina",
         "text": "A vibrant waterfront destination featuring diverse dining, retail and leisure experiences along the marina",
         "button": "Explore Marina Walk",
-        "button2": "Berth at The Marina",
+        "button2": "Berth at JYC Marina",
         "imageAlt": "A yacht's mast above the Red Sea"
       },
       "hotel": {
         "title": "The Hotel",
-        "note": "(The Jeddah EDITION)",
+        "note": "(Jeddah EDITION)",
         "text": "A luxury lifestyle hotel on Jeddah Corniche, adjacent to the F1 track with stunning Red Sea views",
         "button": "Stay at The Hotel",
-        "imageAlt": "The Jeddah EDITION hotel façade"
+        "imageAlt": "Jeddah EDITION hotel façade"
       },
       "academy": {
         "title": "JYC Academy",
         "text": "The largest RYA-accredited training facility in the Kingdom, offering watersports courses for all ages",
         "button": "Learn at JYC Academy",
-        "imageAlt": "Children riding a banana boat at the Academy"
+        "imageAlt": "Children riding a banana boat at JYC Academy"
       }
     },
     "events": {
@@ -303,7 +303,7 @@
       "button": "Contact Us",
       "counters": [
         {
-          "value": "15",
+          "value": "16",
           "label": "Restaurants"
         },
         {
@@ -311,11 +311,11 @@
           "label": "Hotel rooms"
         },
         {
-          "value": "5",
+          "value": "4",
           "label": "Cafés"
         },
         {
-          "value": "7",
+          "value": "9",
           "label": "Retail outlets"
         }
       ]
@@ -338,7 +338,7 @@
         {
           "title": "A new standard in luxury",
           "text": "A members-only, meticulously curated sanctuary designed for yacht owners and luxury aficionados, where every detail exudes sophistication",
-          "button": "Discover The Yacht Club",
+          "button": "Discover Jeddah Yacht Club",
           "href": "/yacht-club"
         }
       ]
@@ -346,12 +346,12 @@
     "inside": {
       "title": "Take a look inside",
       "imageAlts": [
-        "Sailing boats and motor yachts moored in a harbour",
-        "Small boats in a clear cove between rocky cliffs",
-        "A motor yacht cruising past a green hillside",
-        "A sailing yacht at a glass-walled pier at sunset",
-        "A superyacht lit up at night in the marina",
-        "Aerial view of a speedboat on dark green water"
+        "The clubhouse mast above the Red Sea, with yachts sailing below",
+        "A boy smiling on the deck of a yacht",
+        "A padel match at Jeddah Yacht Club",
+        "A superyacht entering JYC Marina, with the sail-shaped clubhouse and Al Rahma Mosque behind",
+        "Friends enjoying drinks on a seaside terrace",
+        "A superyacht's bow beside the sail-shaped clubhouse"
       ]
     },
     "team": {
@@ -381,8 +381,8 @@
       "text": "In the coastal heart of Saudi Arabia JEDDAH YACHT CLUB & MARINA is an exquisite urban and recreational destination offering unparalleled experiences that are seamlessly designed to the unique needs of each visitor",
       "imageAlts": [
         "Jeddah Yacht Club at sunset",
-        "The Jeddah EDITION by the marina",
-        "Young sailors in life jackets at the Academy",
+        "Jeddah EDITION by the marina",
+        "Young sailors in life jackets at JYC Academy",
         "Superyachts berthed at JYC Marina"
       ]
     },
@@ -390,7 +390,7 @@
       "title": "FAQs",
       "items": [
         {
-          "question": "What courses are available at the Academy?",
+          "question": "What courses are available at JYC Academy?",
           "answer": "We offer RYA-accredited sailing, powerboating, and watersports courses for all ages and skill levels."
         },
         {
@@ -398,7 +398,7 @@
           "answer": "No experience is necessary for beginner courses; we offer training for all levels."
         },
         {
-          "question": "How can I make a reservation at The Jeddah EDITION?",
+          "question": "How can I make a reservation at Jeddah EDITION?",
           "answer": "You can book directly through the hotel’s website or contact us for personalized booking assistance."
         },
         {
@@ -406,31 +406,31 @@
           "answer": "The hotel features 63 luxury rooms, a spa, a gym, and dining options curated by world-renowned Chef Cédric Vongerichten."
         },
         {
-          "question": "What size yachts can the Marina accommodate?",
-          "answer": "The Marina can accommodate yachts and superyachts up to 120 meters."
+          "question": "What size yachts can JYC Marina accommodate?",
+          "answer": "JYC Marina can accommodate yachts and superyachts up to 120 meters."
         },
         {
-          "question": "What services are available at the Marina?",
+          "question": "What services are available at JYC Marina?",
           "answer": "We provide high-speed WiFi, 24/7 security, fuel services, and personalized concierge assistance."
         },
         {
-          "question": "How can I join the Yacht Club?",
-          "answer": "Contact us using the form on this page. We can provide more information, give you a tour of the Marina, and process your membership."
+          "question": "How can I join Jeddah Yacht Club?",
+          "answer": "Contact us using the form on this page. We can provide more information, give you a tour of JYC Marina, and process your membership."
         },
         {
           "question": "What benefits come with Yacht Club membership?",
-          "answer": "Members can expect event invitations, priority hotel and marina bookings, discounts at restaurants, and access to The Academy’s courses."
+          "answer": "Members can expect event invitations, priority hotel and marina bookings, discounts at restaurants, and access to JYC Academy’s courses."
         }
       ]
     }
   },
   "yachtClub": {
     "hero": {
-      "title": "The Yacht Club",
-      "text": "Join the Yacht Club and step into our iconic sail-and-boom-shaped clubhouse, standing proudly on the Jeddah Waterfront.",
+      "title": "Jeddah Yacht Club",
+      "text": "Join Jeddah Yacht Club and step into our iconic sail-and-boom-shaped clubhouse, standing proudly on the Jeddah Waterfront.",
       "intro": "Jeddah Yacht Club is an exclusive private membership destination on the Red Sea, offering a refined waterfront lifestyle with exceptional dining, leisure, wellness, fitness and social experiences, all within a sophisticated marina setting.",
       "apply": "Apply Now",
-      "imageAlt": "The Yacht Club and marina at dusk"
+      "imageAlt": "Jeddah Yacht Club and marina at dusk"
     },
     "features": [
       {
@@ -477,7 +477,7 @@
       },
       {
         "title": "Business Floor",
-        "text": "Occupying a full floor of the yacht club, our first-class business facility is thoughtfully designed to increase professional collaboration and heighten productivity. More than merely a place to get the job done, our boardrooms will enrich the way you work and conduct business. Our facilities include: Executive 20 person boardroom. 2 meeting rooms (fit for 6 and 12 people). Business Lounge waiting area. The suites are equipped with cutting- edge AV tech for smooth and professional presentations, in a secure environment that guarantees your utmost privacy. Our on site service staff are there to take care of your technical needs, allowing you to focus on your core agenda. Upon request, light lunches can be provided in the boardrooms at extra cost. Every detail at the JYC Boardroom is designed for your professional success and must.",
+        "text": "Occupying a full floor of Jeddah Yacht Club, our first-class business facility is thoughtfully designed to increase professional collaboration and heighten productivity. More than merely a place to get the job done, our boardrooms will enrich the way you work and conduct business. Our facilities include: Executive 20 person boardroom. 2 meeting rooms (fit for 6 and 12 people). Business Lounge waiting area. The suites are equipped with cutting- edge AV tech for smooth and professional presentations, in a secure environment that guarantees your utmost privacy. Our on site service staff are there to take care of your technical needs, allowing you to focus on your core agenda. Upon request, light lunches can be provided in the boardrooms at extra cost. Every detail at the JYC Boardroom is designed for your professional success and must.",
         "highlight": "",
         "imageAlt": "The Business Lounge on the Business Floor",
         "image": "facility-7"
@@ -493,14 +493,14 @@
     "becomeMember": "Become a Member",
     "brochure": "Download the Brochure",
     "benefits": {
-      "title": "Experience everything The Yacht Club has to offer",
+      "title": "Experience everything Jeddah Yacht Club has to offer",
       "items": [
         "Special rates for event tickets",
         "Access to The Beach Club",
         "State-of-the-art gym & wellness center",
         "Discounts at restaurants",
         "Discounts at boutiques",
-        "Access to The Academy watersports courses"
+        "Access to JYC Academy watersports courses"
       ],
       "imageAlt": "A yacht cruising across the sea"
     },
@@ -535,9 +535,9 @@
     ],
     "contact": {
       "title": "Contact Jeddah Yacht Club",
-      "text": "Find out more, book a tour, and join The Yacht Club. Submit your details and we’ll be in touch soon.",
+      "text": "Find out more, book a tour, and join Jeddah Yacht Club. Submit your details and we’ll be in touch soon.",
       "subject": "Yacht Club enquiry",
-      "imageAlt": "The Yacht Club lounge with its chandelier"
+      "imageAlt": "Jeddah Yacht Club lounge with its chandelier"
     }
   },
   "marina": {
@@ -552,11 +552,11 @@
         "title": "Berth yachts & superyachts",
         "text": "Berth yachts up to 120 meters. Each berth is equipped with a 50/60Hz power supply, freshwater, and blackwater removal systems, and comprehensive maintenance services are available to keep vessels in top condition.",
         "button": "Book Berth",
-        "imageAlt": "The Yacht Club's sail-shaped clubhouse seen from the water"
+        "imageAlt": "Jeddah Yacht Club's sail-shaped clubhouse seen from the water"
       },
       "dining": {
         "title": "Experience Jeddah’s culinary excellence",
-        "text": "Step off your yacht and immerse yourself on the Boardwalk, a vibrant waterfront promenade that perfectly encircles the Marina. Featuring an array of luxury international and Arabian restaurants, the Boardwalk also offers an exceptional selection of retail venues.",
+        "text": "Step off your yacht and immerse yourself on the Boardwalk, a vibrant waterfront promenade that perfectly encircles JYC Marina. Featuring an array of luxury international and Arabian restaurants, the Boardwalk also offers an exceptional selection of retail venues.",
         "button": "Browse Restaurants",
         "imageAlt": "A restaurant front on the Boardwalk"
       },
@@ -564,7 +564,7 @@
         {
           "title": "JYC Berthing",
           "paragraphs": [
-            "JYC Marina, located on Jeddah’s Red Sea waterfront, is a premier luxury marina offering world-class facilities for yacht owners and visitors. The marina features 94 berths and can accommodate yachts of up to 120 metres in length. It provides a range of services designed to ensure a seamless and comfortable yachting experience, including free Wi-Fi, electricity and water connections, fueling facilities, 24-hour security and marina support, and professional berthing assistance. Its strategic location, modern infrastructure, and comprehensive range of marine services make JYC Marina a distinguished destination for superyachts and an important gateway to the Red Sea."
+            "JYC Marina, located on Jeddah’s Red Sea waterfront, is a premier luxury marina offering world-class facilities for yacht owners and visitors. JYC Marina features 94 berths and can accommodate yachts of up to 120 metres in length. It provides a range of services designed to ensure a seamless and comfortable yachting experience, including free Wi-Fi, electricity and water connections, fueling facilities, 24-hour security and marina support, and professional berthing assistance. Its strategic location, modern infrastructure, and comprehensive range of marine services make JYC Marina a distinguished destination for superyachts and an important gateway to the Red Sea."
           ],
           "steps": [
             "Submit a Berthing Inquiry",
@@ -602,7 +602,7 @@
             "Cruise through crystal-clear waters, discover the hidden gems of the Jeddah coastline, and create unforgettable memories that will last a lifetime with Riva Yacht Tours."
           ],
           "image": "rivamare",
-          "imageAlt": "A Riva yacht on the water in front of the Yacht Club"
+          "imageAlt": "A Riva yacht on the water in front of Jeddah Yacht Club"
         }
       ]
     },
@@ -649,7 +649,7 @@
           "answer": "Yes, you can contact Jeddah Yacht Club & Marina via VHF Channels 17 or 76 under the call sign “JYC Control.”"
         },
         {
-          "question": "Are there any restrictions on boat size allowed at The Marina?",
+          "question": "Are there any restrictions on boat size allowed at JYC Marina?",
           "answer": "Jeddah Yacht Club & Marina can accommodate vessels up to 120 meters, with a variety of berthing arrangements including pontoon fingers, med moor, and alongside options."
         },
         {
@@ -684,20 +684,20 @@
     },
     "contact": {
       "title": "Contact Jeddah Yacht Club",
-      "text": "Find out more, book a tour, and join The Yacht Club. Submit your details and we’ll be in touch soon.",
+      "text": "Find out more, book a tour, and join Jeddah Yacht Club. Submit your details and we’ll be in touch soon.",
       "subject": "Marina enquiry",
       "imageAlt": "A table of food and drinks on a terrace by the sea"
     }
   },
   "academy": {
     "hero": {
-      "title": "The Academy",
-      "text": "Train at the Academy, the largest RYA-accredited training facility in the Kingdom. As a driving force in watersports, the Academy is dedicated to nurturing the next generation of sailing enthusiasts in the region.",
+      "title": "JYC Academy",
+      "text": "Train at JYC Academy, the largest RYA-accredited training facility in the Kingdom. As a driving force in watersports, JYC Academy is dedicated to nurturing the next generation of sailing enthusiasts in the region.",
       "intro": "Our world-class training center"
     },
     "beacon": {
       "title": "A Beacon For Maritime Education",
-      "text": "JYC Academy is an internationally accredited RYA Training Centre offering Dinghy, Keelboat and Powerboat courses, alongside a wide range of watersports activities and social sailing experiences. Welcoming adults, youth, school groups and advanced sailors, the Academy provides opportunities for all levels to learn, develop their skills and enjoy life on the Red Sea. While JYC is a membership club, JYC Academy is open to the public, with courses, activities and sailing experiences conveniently bookable online through Webook.",
+      "text": "JYC Academy is an internationally accredited RYA Training Centre offering Dinghy, Keelboat and Powerboat courses, alongside a wide range of watersports activities and social sailing experiences. Welcoming adults, youth, school groups and advanced sailors, JYC Academy provides opportunities for all levels to learn, develop their skills and enjoy life on the Red Sea. While JYC is a membership club, JYC Academy is open to the public, with courses, activities and sailing experiences conveniently bookable online through Webook.",
       "imageAlt": "Young sailors in life jackets on a dinghy at the marina"
     },
     "courses": {
@@ -727,7 +727,7 @@
         {
           "title": "Lifeguard training",
           "text": "Join JYC Academy Membership for exclusive benefits, including priority access and special rates on our brand-new club boats.",
-          "imageAlt": "A training session in the Academy classroom"
+          "imageAlt": "A training session in the JYC Academy classroom"
         },
         {
           "title": "Corporate & Schools",
@@ -743,7 +743,7 @@
       "items": [
         {
           "title": "Learn watersports",
-          "text": "The Academy boasts a fleet of training vessels for all skill levels, from dinghies to powerboats."
+          "text": "JYC Academy boasts a fleet of training vessels for all skill levels, from dinghies to powerboats."
         },
         {
           "title": "Become a maritime professional",
@@ -756,7 +756,7 @@
       ]
     },
     "gallery": {
-      "title": "See the Academy in action",
+      "title": "See JYC Academy in action",
       "imageAlts": [
         "A young sailor waving from a dinghy in the marina",
         "A dinghy sailing past, seen from the water",
@@ -771,10 +771,10 @@
       ]
     },
     "contact": {
-      "title": "Contact The Academy",
+      "title": "Contact JYC Academy",
       "text": "Discover the world of sailing and get in touch with the Jeddah Yacht Club Academy to learn more about our programs and marine experiences.",
       "subject": "Academy enquiry",
-      "imageAlt": "The Academy reception desk"
+      "imageAlt": "The JYC Academy reception desk"
     }
   },
   "marinaWalk": {
@@ -966,20 +966,20 @@
   "stay": {
     "hero": {
       "title": "Stay",
-      "text": "Experience refined luxury at The Jeddah EDITION, moments from the marina and the Red Sea",
+      "text": "Experience refined luxury at Jeddah EDITION, moments from the marina and the Red Sea",
       "intro": "Your home on the Red Sea"
     },
     "intro": {
       "book": "Book a room",
       "blocks": [
         {
-          "title": "The Jeddah EDITION",
+          "title": "Jeddah EDITION",
           "text": "EDITION Hotels’ expansion into Saudi Arabia marks its 20th destination, and this property stands as its third in the Middle East.",
           "imageAlt": "Restaurant booth with round table and velvet seating"
         },
         {
           "title": "Where The City Meets The Sea",
-          "text": "Situated along the Jeddah Corniche, adjacent to the Yacht Club & Marina and the F1 racetrack, the hotel offers convenient access to Jeddah’s City Center and the Red Sea Mall.",
+          "text": "Situated along the Jeddah Corniche, adjacent to Jeddah Yacht Club & Marina and the F1 racetrack, the hotel offers convenient access to Jeddah’s City Center and the Red Sea Mall.",
           "imageAlt": "Plant and table in a calm, light-filled corner"
         },
         {
@@ -992,7 +992,7 @@
     "culinary": {
       "title": "Embark on a culinary journey",
       "text": "Guests are invited to explore a curated culinary journey across the hotel – all meticulously crafted by world-renowned Chef Vongerichten.",
-      "category": "The Jeddah EDITION",
+      "category": "Jeddah EDITION",
       "items": [
         {
           "name": "The Roof",
@@ -1018,7 +1018,7 @@
     },
     "event": {
       "title": "Host an event",
-      "text": "Host an unforgettable event of any size. From intimate gatherings to the grandeur of the Royal Penthouse, our versatile spaces offer panoramic views of the Marina, Red Sea, and F1 racetrack.",
+      "text": "Host an unforgettable event of any size. From intimate gatherings to the grandeur of the Royal Penthouse, our versatile spaces offer panoramic views of JYC Marina, Red Sea, and F1 racetrack.",
       "cta": "Contact Us"
     },
     "explore": {
@@ -1026,9 +1026,9 @@
       "text": "Our concierge service is dedicated to helping you experience the very best of Jeddah. From private tours of iconic landmarks like Al Rahma Mosque to personalized luxury shopping experiences, our team is here to curate your perfect itinerary."
     },
     "contact": {
-      "title": "Contact The Jeddah EDITION",
+      "title": "Contact Jeddah EDITION",
       "text": "Contact our team to make a reservation, inquire about event space, or learn more about the hotel.",
-      "subject": "The Jeddah EDITION enquiry",
+      "subject": "Jeddah EDITION enquiry",
       "imageAlt": "Hotel pool terrace with sun loungers and bougainvillea"
     }
   },
@@ -1148,7 +1148,7 @@
     },
     "form": {
       "title": "Contact Jeddah Yacht Club & Marina",
-      "text": "Whether you’re interested in booking a tour of the Yacht Club, berthing at the Marina, or simply have a question, our friendly team is here to assist you.",
+      "text": "Whether you’re interested in booking a tour of Jeddah Yacht Club, berthing at JYC Marina, or simply have a question, our friendly team is here to assist you.",
       "firstName": "First name",
       "firstNamePlaceholder": "Enter Your First Name",
       "lastName": "Last name",
@@ -1201,8 +1201,8 @@
           "answer": "Membership applications and available membership options can be found through the Membership section of the JYC website, or by calling 920016134."
         },
         {
-          "question": "What is The Jeddah EDITION?",
-          "answer": "The Jeddah EDITION is a luxury hotel located within Jeddah Yacht Club & Marina, offering accommodation, dining, and hospitality experiences overlooking the Red Sea."
+          "question": "What is Jeddah EDITION?",
+          "answer": "Jeddah EDITION is a luxury hotel located within Jeddah Yacht Club & Marina, offering accommodation, dining, and hospitality experiences overlooking the Red Sea."
         },
         {
           "question": "Is valet parking available?",

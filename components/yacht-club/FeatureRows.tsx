@@ -21,7 +21,7 @@ function withHighlight(text: string, highlight: string) {
 }
 
 /**
- * The Yacht Club's facilities: text next to a photo, alternating sides.
+ * Jeddah Yacht Club's facilities: text next to a photo, alternating sides.
  * The photo fades into the background on the side facing the text.
  * A feature with "buttons": true also shows "Become a Member" and the brochure.
  */

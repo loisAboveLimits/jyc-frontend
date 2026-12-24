@@ -23,7 +23,7 @@ const SECONDS_PER_PHOTO = 6;
 const MIN_PHOTOS_PER_HALF = 10;
 
 /**
- * "See The Academy In Action": rows of photos that scroll endlessly like a
+ * "See JYC Academy In Action": rows of photos that scroll endlessly like a
  * news ticker, each row in the opposite direction to the one above.
  * Hovering a row (or focusing a photo with the keyboard) pauses it, and
  * clicking a photo opens it in the lightbox. Visitors who prefer reduced

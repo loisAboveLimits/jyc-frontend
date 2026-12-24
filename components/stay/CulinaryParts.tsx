@@ -13,7 +13,7 @@ import { arrowButton, button, container } from "@/components/ui";
 
 export type Venue = {
   name: string;
-  /** Gold label on the photo: the outlet's Outlets term, e.g. "The Jeddah EDITION". */
+  /** Gold label on the photo: the outlet's Outlets term, e.g. "Jeddah EDITION". */
   category: string;
   location: string;
   text: string;

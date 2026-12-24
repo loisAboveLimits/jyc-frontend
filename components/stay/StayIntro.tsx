@@ -5,22 +5,12 @@ import { button, container } from "@/components/ui";
 
 export type StayBlock = { title: string; text: string; image: string; imageAlt: string };
 
-/** Title, text and "Book a room" for one column. */
-function Copy({ block, book, href }: { block: StayBlock; book: string; href: string }) {
-  const external = /^https?:\/\//.test(href);
+/** Title and text for one column. */
+function Copy({ block }: { block: StayBlock }) {
   return (
     <div>
       <h2 className="text-3xl font-bold leading-tight text-teal sm:text-[40px]">{block.title}</h2>
       <p className="mt-3 leading-[1.9] text-white/95 sm:text-[17px]">{block.text}</p>
-      <Link
-        href={href}
-        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        className={`${button.frost} mt-5 gap-5 text-[15px]`}
-      >
-        {book}
-        <span className="sr-only">: {block.title}</span>
-        <ReserveIcon className="size-5 shrink-0" />
-      </Link>
     </div>
   );
 }
@@ -34,9 +24,10 @@ function Photo({ block, className, sizes }: { block: StayBlock; className: strin
 }
 
 /**
- * "The Jeddah EDITION / Where the city meets the sea / Stay with us": three
+ * "Jeddah EDITION / Where the city meets the sea / Stay with us": three
  * columns of text and photos. The middle column starts with its photo, so the
  * three photos are staggered like the design; on phones it's one column.
+ * One "Book a room" button, centred under the three columns.
  */
 export default function StayIntro({
   blocks,
@@ -50,22 +41,34 @@ export default function StayIntro({
 }) {
   const [left, middle, right] = blocks;
   const sizes = "(min-width: 1024px) 30vw, 100vw";
+  const external = /^https?:\/\//.test(href);
 
   return (
     <section className="py-16 lg:py-28">
       <div className={`${container} grid gap-12 lg:grid-cols-[minmax(0,399fr)_minmax(0,418fr)_minmax(0,430fr)] lg:gap-x-10`}>
         <div className="flex flex-col gap-8">
-          <Copy block={left} book={book} href={href} />
+          <Copy block={left} />
           <Photo block={left} sizes={sizes} className="aspect-[399/539]" />
         </div>
         <div className="flex flex-col gap-8">
           <Photo block={middle} sizes={sizes} className="aspect-[400/505] lg:me-4" />
-          <Copy block={middle} book={book} href={href} />
+          <Copy block={middle} />
         </div>
         <div className="flex flex-col gap-8">
-          <Copy block={right} book={book} href={href} />
+          <Copy block={right} />
           <Photo block={right} sizes={sizes} className="aspect-[430/539]" />
         </div>
+      </div>
+
+      <div className={`${container} mt-12 flex justify-center lg:mt-16`}>
+        <Link
+          href={href}
+          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          className={`${button.frost} gap-5 text-[15px]`}
+        >
+          {book}
+          <ReserveIcon className="size-5 shrink-0" />
+        </Link>
       </div>
     </section>
   );

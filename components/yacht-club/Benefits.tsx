@@ -34,7 +34,7 @@ const keyframes = `
 `;
 
 /**
- * "Experience everything The Yacht Club has to offer".
+ * "Experience everything Jeddah Yacht Club has to offer".
  * When the section scrolls into view: the sea slowly zooms out, the yacht
  * sails up into place and then keeps gently bobbing with ripples at its bow,
  * and the six benefits glide in from the sides one after another, each with

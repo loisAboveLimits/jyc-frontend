@@ -58,7 +58,7 @@ export default async function ContactPage({ params }: Props) {
           />
         }
       />
-      <ContactInfo dict={dict} />
+      <ContactInfo lang={lang} dict={dict} />
       <ContactForm lang={lang} dict={dict} />
       <Newsletter dict={dict} newsHref={latestNewsHref} />
       <DrupalFAQ

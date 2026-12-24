@@ -487,15 +487,16 @@ ul.tight{margin:10px 0;padding-left:20px}ul.tight li{margin:4px 0}
     <table class="stack">
       <thead><tr><th>Website page</th><th>Hero banner (attached to Page)</th><th>Sections and lists</th></tr></thead>
       <tbody>
-        <tr><td>Home <code>/</code></td><td>Home - EN (1), up to 3 slides</td><td>Sections 19 Yacht Club &amp; Boat Rental, 20 What We Offer, 24 Our Gallery, 25 Our Blog; Trips; Events; latest Blogs</td></tr>
+        <tr><td>Home <code>/</code></td><td>Home - EN (1), up to 3 slides</td><td>Sections 19 Jeddah Yacht Club &amp; Charter, 20 What We Offer, 24 Our Gallery, 25 Our Blog; Trips; Events; latest Blogs; contact section <a href="#t-webform">Home – Contact</a></td></tr>
         <tr><td>About Us <code>/about</code></td><td>About Us - EN (5)</td><td>Page 5 content; Sections 31 Heritage, 32 Academy Cards, 65 Experience; Gallery 97 Take a look inside; Teams; FAQ category About</td></tr>
-        <tr><td>The Yacht Club <code>/yacht-club</code></td><td>The Yacht Club - EN (7)</td><td>Sections 109 Features, 110 Experience; Testimonies; content block 6 (statistics)</td></tr>
-        <tr><td>The Marina <code>/marina</code></td><td>JYC Marina - EN (9)</td><td>Sections 111 Cards, 112 Ports; FAQ category Marina</td></tr>
-        <tr><td>The Academy <code>/academy</code></td><td>The Academy - EN (10)</td><td>Sections 120 Sanctuary, 121 Beacon; Courses; Gallery 113 The Academy In Action</td></tr>
+        <tr><td>Jeddah Yacht Club <code>/yacht-club</code></td><td>Jeddah Yacht Club - EN (7)</td><td>Sections 109 Features, 110 Experience; Testimonies; content block 6 (statistics); contact section <a href="#t-webform">Jeddah Yacht Club – Contact</a></td></tr>
+        <tr><td>JYC Marina <code>/marina</code></td><td>JYC Marina - EN (9)</td><td>Sections 111 Cards, 112 Ports; FAQ category Marina; contact section <a href="#t-webform">JYC Marina – Contact</a></td></tr>
+        <tr><td>JYC Academy <code>/academy</code></td><td>JYC Academy - EN (10)</td><td>Sections 120 Sanctuary, 121 Beacon; Courses; Gallery 113 JYC Academy In Action; contact section <a href="#t-webform">JYC Academy – Contact</a></td></tr>
         <tr><td>Marina Walk <code>/marina-walk</code></td><td>Built into the website</td><td>Outlets: the Restaurants / Cafes / Shops counters, the "Our Restaurants" cards and the "Our Shops" slider. Hero and intro text are built in.</td></tr>
         <tr><td>Blogs <code>/blogs</code></td><td>Blogs - EN (11)</td><td>All published Blogs, 9 per page; each post at <code>/blogs/…</code></td></tr>
-        <tr><td>Leasing <code>/leasing</code></td><td>Leasing - EN (12)</td><td>Page 12</td></tr>
-        <tr><td>Contact Us <code>/contact</code></td><td>Contact Us - EN (13)</td><td>FAQ category Contact; the contact form's messages go to Webforms</td></tr>
+        <tr><td>Leasing <code>/leasing</code></td><td>Leasing - EN (12)</td><td>Page 12; contact section <a href="#t-webform">Leasing – Contact</a></td></tr>
+        <tr><td>Contact Us <code>/contact</code></td><td>Contact Us - EN (13)</td><td>Contact sections <a href="#t-webform">Contact Us – Stay connected</a> (details card) and <a href="#t-webform">Contact Us – Form</a>; FAQ category Contact</td></tr>
+        <tr><td>Shop <code>/shop</code>, Stay <code>/stay</code></td><td></td><td>Outlets; contact sections <a href="#t-webform">Shop – Contact</a> and <a href="#t-webform">Stay – Contact Jeddah EDITION</a></td></tr>
         <tr><td>Every page</td><td></td><td>Main navigation menu; footer content blocks 1–5</td></tr>
       </tbody>
     </table>
@@ -658,6 +659,41 @@ ul.tight{margin:10px 0;padding-left:20px}ul.tight li{margin:4px 0}
         <tr><td>Weigth</td><td>Order on the page: lower numbers come first.</td></tr>
       </tbody></table>
       <p>The categories themselves are under <kbd>Structure</kbd> › <kbd>Taxonomy</kbd> › <kbd>faq_taxonomy</kbd>. Don't rename or delete them; the website looks for them by ID.</p>
+    </div>
+
+    <div class="type" id="t-webform">
+      <h3>Webform <span class="tag">contact sections</span></h3>
+      <p class="where">The contact section of each page: heading, text, photo, email, phone and the form next to them. One post per section, in English and Arabic.</p>
+      <div class="scroll">
+      <table class="stack"><thead><tr><th>Post (title in the content list)</th><th>Where it shows</th><th>Form (saves the messages)</th></tr></thead><tbody>
+        <tr><td>Home – Contact</td><td>Home, "Contact Jeddah Yacht Club"</td><td><code>contact_jyc_marina</code></td></tr>
+        <tr><td>Jeddah Yacht Club – Contact</td><td>Jeddah Yacht Club page</td><td><code>contact_jyc_marina</code></td></tr>
+        <tr><td>JYC Marina – Contact</td><td>JYC Marina page</td><td><code>contact_marina</code></td></tr>
+        <tr><td>JYC Academy – Contact</td><td>JYC Academy page</td><td><code>contact_academy</code></td></tr>
+        <tr><td>Leasing – Contact</td><td>Leasing page</td><td><code>contact_leasing</code></td></tr>
+        <tr><td>Shop – Contact</td><td>Shop page</td><td><code>contact_shop</code></td></tr>
+        <tr><td>Stay – Contact Jeddah EDITION</td><td>Stay page</td><td><code>contact_stay</code></td></tr>
+        <tr><td>Contact Us – Stay connected</td><td>Contact Us page: photo and the details card (location, coordinates, phone, email)</td><td>none</td></tr>
+        <tr><td>Contact Us – Form</td><td>Contact Us page: the big enquiry form</td><td><code>contact_page</code></td></tr>
+      </tbody></table>
+      </div>
+      <table class="stack"><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody>
+        <tr><td>Title</td><td>The post's name in the content list only (e.g. "Stay – Contact Jeddah EDITION"). Not shown on the website.</td></tr>
+        <tr><td>Heading</td><td>The title shown above the text, e.g. "Contact Jeddah EDITION".</td></tr>
+        <tr><td>Photo</td><td>The photo next to the form. One photo for both languages; its alt text is set on the media item.</td></tr>
+        <tr><td>Text</td><td>The short text under the heading. Press <kbd>Enter</kbd> for a new paragraph.</td></tr>
+        <tr><td>Email</td><td>Shown in the card on the photo (and on the Contact Us details card). Leave empty to hide that line.</td></tr>
+        <tr><td>Phone</td><td>Shown the same way, e.g. <code>+966 55 876 7482</code> or <code>0125140000</code>; tapping it calls the number. Leave empty to hide it.</td></tr>
+        <tr><td>Location, Coordinates</td><td>Contact Us – Stay connected only. Coordinates: one line each, e.g. "Lat: …" and "Lon: …". Empty hides the line.</td></tr>
+        <tr><td>Form</td><td>The webform that saves this section's messages. Shared by both languages.</td></tr>
+      </tbody></table>
+      <ul class="tight">
+        <li><strong>Both languages:</strong> open the post, then <kbd>Translate</kbd> › <kbd>Arabic</kbd> › <kbd>Edit</kbd> to change the Arabic heading, text, email or phone. The photo and the form are the same in both.</li>
+        <li><strong>Messages:</strong> <kbd>Structure</kbd> › <kbd>Webforms</kbd> › the form › <kbd>Results</kbd>. To receive them by email, add an <em>Email</em> handler under the form's <kbd>Settings</kbd> › <kbd>Emails / Handlers</kbd>.</li>
+        <li><strong>Another form:</strong> choose any webform whose machine name starts with <code>contact_</code> (the website only sends to those, plus the newsletter). Its fields must be <code>email</code> and <code>message</code>, like <code>contact_jyc_marina</code>; for the Contact Us form: <code>first_name</code>, <code>last_name</code>, <code>email</code>, <code>message</code>. The easiest way is to <kbd>Duplicate</kbd> an existing contact form.</li>
+        <li><strong>Don't delete these posts or create new ones for a section.</strong> The website finds each post by its fixed ID; a deleted or unpublished post makes that section fall back to the built-in text and photo.</li>
+        <li>The form labels ("Email Address", "Message", "Send") and the "Opening Hours" line are built into the website.</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -836,7 +872,7 @@ ul.tight{margin:10px 0;padding-left:20px}ul.tight li{margin:4px 0}
         <tr><td><code>GET /api/gallery/{gallery ID}</code></td><td>A gallery's images and videos, in order</td><td>"Take a look inside" (97), "The Academy In Action" (113)</td></tr>
         <tr><td><code>GET /api/testimonies</code></td><td>Published Testimonies</td><td>"Visitors' Experience" on The Yacht Club</td></tr>
         <tr><td><code>GET /api/courses</code></td><td>Published Courses</td><td>Course cards on The Academy</td></tr>
-        <tr><td><code>POST /api/webform/{form ID}</code></td><td>Saves a form submission (the form's own access rules apply)</td><td>Contact form and newsletter sign-up</td></tr>
+        <tr><td><code>POST /api/webform/{form ID}</code></td><td>Saves a form submission (the form's own access rules apply)</td><td>Every contact section's form and the newsletter sign-up (form IDs starting with <code>contact_</code>, plus <code>newsletter</code>)</td></tr>
       </tbody>
     </table>
     </div>
@@ -847,6 +883,7 @@ ul.tight{margin:10px 0;padding-left:20px}ul.tight li{margin:4px 0}
       <thead><tr><th>Address</th><th>Returns</th><th>Used on the website for</th></tr></thead>
       <tbody>
         <tr><td><code>GET /jsonapi/node/outlets</code> (<code>/ar/jsonapi/…</code> for Arabic)</td><td>Published Outlets with their Type and Main Image</td><td>Marina Walk: the counters, "Our Restaurants" and "Our Shops"</td></tr>
+        <tr><td><code>GET /jsonapi/node/webform/{uuid}</code> (<code>/ar/jsonapi/…</code> for Arabic)</td><td>One contact section (Webform post) with its Photo and Form</td><td>The contact section of each page (the UUIDs are listed in the website's <code>lib/contactSections.ts</code>)</td></tr>
       </tbody>
     </table>
     </div>
@@ -858,7 +895,7 @@ ul.tight{margin:10px 0;padding-left:20px}ul.tight li{margin:4px 0}
       <thead><tr><th>Address</th><th>Purpose</th></tr></thead>
       <tbody>
         <tr><td><code>GET /api/search?q=…&amp;lang=en</code></td><td>The header search: finds the words on every page and returns links that open the page at the match</td></tr>
-        <tr><td><code>GET /api/revalidate?secret=…</code></td><td>Refreshes the website's copy of Drupal content straight away instead of within the hour. Add <code>&amp;tag=drupal-events</code> (or another kind) to refresh only one kind. Needs the secret set as <code>DRUPAL_REVALIDATE_SECRET</code>.</td></tr>
+        <tr><td><code>GET /api/revalidate?secret=…</code></td><td>Refreshes the website's copy of Drupal content straight away instead of within the hour. Add <code>&amp;tag=drupal-events</code> (or another kind, e.g. <code>drupal-contact</code> for the contact sections) to refresh only one kind. Needs the secret set as <code>DRUPAL_REVALIDATE_SECRET</code>.</td></tr>
         <tr><td><code>/manual</code></td><td>This manual, for Drupal administrators only. Signing in (<code>/manual/login</code>) checks the account with Drupal; <code>/manual/logout</code> signs out.</td></tr>
       </tbody>
     </table>

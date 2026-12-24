@@ -46,10 +46,10 @@ export default async function SiteHeader({ lang, dict }: Props) {
         <div className="mt-1 flex items-center justify-between gap-3 sm:gap-6">
           <Link href={localizedHref(lang, "/")} className="shrink-0">
             <Image
-              src="/images/logo.svg"
+              src="/images/logo.png"
               alt={dict.header.logoAlt}
-              width={170}
-              height={50}
+              width={1200}
+              height={355}
               priority
               className="h-9 w-auto sm:h-[50px]"
             />

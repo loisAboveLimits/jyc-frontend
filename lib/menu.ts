@@ -62,7 +62,8 @@ export async function getMainNav(lang: Locale, dict: Dictionary): Promise<MenuLi
   const items = (await getDrupalMenu("main", lang, 1))?.filter((item) => item.url !== null);
 
   if (!items?.length) {
-    return mainPages.map((page) => ({
+    // Home isn't in the menu (the logo links to it).
+    return mainPages.filter((page) => page.key !== "home").map((page) => ({
       key: page.key,
       label: dict.nav[page.key],
       href: localizedHref(lang, page.path),

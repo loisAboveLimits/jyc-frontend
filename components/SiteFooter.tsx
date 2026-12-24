@@ -59,10 +59,10 @@ export default function SiteFooter({ lang, dict }: Props) {
               <div>
                 <Link href={localizedHref(lang, "/")} className="inline-block">
                   <Image
-                    src="/images/logo.svg"
+                    src="/images/logo.png"
                     alt={dict.header.logoAlt}
-                    width={232}
-                    height={68}
+                    width={1200}
+                    height={355}
                     className="h-[68px] w-auto"
                   />
                 </Link>

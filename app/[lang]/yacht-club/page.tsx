@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import ContactPanel from "@/components/ContactPanel";
+import DrupalContactPanel from "@/components/DrupalContactPanel";
 import { mainPageMetadata, type LangParams } from "@/components/MainPage";
 import DrupalHero from "@/components/DrupalHero";
 import PageHero from "@/components/PageHero";
@@ -65,7 +65,8 @@ export default async function YachtClubPage({ params }: Props) {
       {/* Reviews from Drupal (Testimonies); the built-in ones if there are none */}
       <Testimonials lang={lang} dict={dict} />
 
-      <ContactPanel
+      <DrupalContactPanel
+        section="yachtClub"
         id="yacht-club-contact"
         title={t.contact.title}
         text={t.contact.text}

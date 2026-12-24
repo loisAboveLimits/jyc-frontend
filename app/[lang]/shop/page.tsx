@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import ContactPanel from "@/components/ContactPanel";
+import DrupalContactPanel from "@/components/DrupalContactPanel";
 import DrupalHero from "@/components/DrupalHero";
 import Trips from "@/components/home/Trips";
 import { TripsFallback, type TripsProps } from "@/components/home/TripsParts";
@@ -112,13 +112,16 @@ export default async function ShopPage({ params }: Props) {
         <Trips {...shopsProps} />
       </Suspense>
 
-      <ContactPanel
+      <DrupalContactPanel
+        section="shop"
         id="shop-contact"
         title={t.contact.title}
         text={t.contact.text}
         labels={{ ...dict.common.contactForm, subject: t.contact.subject }}
         image="/images/stay/contact.jpg"
         imageAlt={t.contact.imageAlt}
+        webform={{ id: "contact_shop", lang, messages: dict.common.formStatus }}
+        mailtoWithoutDrupal
       />
     </main>
   );

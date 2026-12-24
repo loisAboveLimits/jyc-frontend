@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import ContactPanel from "@/components/ContactPanel";
+import DrupalContactPanel from "@/components/DrupalContactPanel";
 import DrupalFAQ from "@/components/DrupalFAQ";
 import Faq from "@/components/Faq";
 import { FAQ_TERM_IDS } from "@/lib/faq";
@@ -65,13 +65,16 @@ export default async function MarinaPage({ params }: Props) {
         fallback={<Faq title={t.faq.title} items={t.faq.items} group="marina-faq" />}
       />
 
-      <ContactPanel
+      <DrupalContactPanel
+        section="marina"
         id={CONTACT_ID}
         title={t.contact.title}
         text={t.contact.text}
         labels={{ ...dict.common.contactForm, subject: t.contact.subject }}
         image="/images/marina/contact.jpg"
         imageAlt={t.contact.imageAlt}
+        webform={{ id: "contact_marina", lang, messages: dict.common.formStatus }}
+        mailtoWithoutDrupal
       />
     </main>
   );

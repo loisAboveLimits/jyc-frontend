@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import ContactPanel from "@/components/ContactPanel";
+import DrupalContactPanel from "@/components/DrupalContactPanel";
 import { mainPageMetadata, type LangParams } from "@/components/MainPage";
 import DrupalHero from "@/components/DrupalHero";
 import PageHero from "@/components/PageHero";
@@ -45,7 +45,8 @@ export default async function LeasingPage({ params }: Props) {
           />
         }
       />
-      <ContactPanel
+      <DrupalContactPanel
+        section="leasing"
         id="leasing-contact"
         title={t.contact.title}
         text={t.contact.text}
@@ -54,6 +55,8 @@ export default async function LeasingPage({ params }: Props) {
         imageAlt={t.contact.imageAlt}
         email={LEASING_EMAIL}
         phone={LEASING_PHONE}
+        webform={{ id: "contact_leasing", lang, messages: dict.common.formStatus }}
+        mailtoWithoutDrupal
       />
     </main>
   );

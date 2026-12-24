@@ -6,7 +6,7 @@ import Beacon from "@/components/academy/Beacon";
 import Courses from "@/components/academy/Courses";
 import { ACADEMY_EMAIL, ACADEMY_PHONE } from "@/components/academy/links";
 import Sanctuary from "@/components/academy/Sanctuary";
-import ContactPanel from "@/components/ContactPanel";
+import DrupalContactPanel from "@/components/DrupalContactPanel";
 import { mainPageMetadata, type LangParams } from "@/components/MainPage";
 import DrupalHero from "@/components/DrupalHero";
 import PageHero from "@/components/PageHero";
@@ -25,7 +25,7 @@ export const generateMetadata = ({ params }: Props): Promise<Metadata> =>
   mainPageMetadata(params, "academy");
 
 /**
- * "See The Academy In Action" photos, in the same order as
+ * "See JYC Academy In Action" photos, in the same order as
  * academy.gallery.imageAlts. `width`/`height` are the files' pixel sizes.
  */
 const galleryPhotos = [
@@ -83,7 +83,7 @@ export default async function AcademyPage({ params }: Props) {
 
       <DrupalSection nodeId={120} lang={lang} fallback={<Sanctuary dict={dict} />} /> 
 
-      {/* "See The Academy In Action": photos of the Drupal gallery (Galleries node 113);
+      {/* "See JYC Academy In Action": photos of the Drupal gallery (Galleries node 113);
           the built-in photos if it's missing */}
       <DrupalActionTicker
         nodeId={113}
@@ -106,7 +106,8 @@ export default async function AcademyPage({ params }: Props) {
         }
       />
 
-      <ContactPanel
+      <DrupalContactPanel
+        section="academy"
         id="academy-contact"
         title={t.contact.title}
         text={t.contact.text}
